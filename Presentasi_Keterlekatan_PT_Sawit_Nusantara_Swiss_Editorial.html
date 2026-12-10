@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rencana Keterlekatan Pekerja — PT Sawit Nusantara (Persero) | Kelompok 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F5F0;
+  --bg-alt:#EFECE4;
+  --surface:#FCFBF8;
+  --ink:#141413;
+  --ink-2:#32312E;
+  --muted:#69665F;
+  --rule:#14141322;
+  --rule-mid:#1414134D;
+  --rule-strong:#141413;
+  --accent:#D9381E;
+  --accent-soft:#D9381E14;
+  --pine:#24543E;
+  --pine-soft:#24543E16;
+  --ochre:#966714;
+  --ochre-soft:#96671418;
+  --slate:#494844;
+  --stone:#A6A298;
+  --stone-lt:#DDD9CE;
+  --serif:"Instrument Serif","Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --nav-h:52px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:var(--nav-h)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16.5px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+table{border-collapse:collapse}
+
+/* ===== TOP EDITORIAL MASTHEAD ===== */
+.masthead{
+  position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:50;
+  background:rgba(247,245,240,.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule-strong);
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
+  padding:0 clamp(14px,3vw,36px);gap:14px;
+}
+.mh-left{display:flex;align-items:center;gap:12px;min-width:0;overflow:hidden}
+.mh-brand{
+  font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  white-space:nowrap;display:flex;align-items:center;gap:8px;flex:none;
+}
+.mh-brand i{width:8px;height:8px;background:var(--accent);display:inline-block}
+.mh-sub{
+  font:400 12px var(--mono);color:var(--muted);
+  border-left:1px solid var(--rule-mid);padding-left:12px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mh-center{
+  font:500 12.5px var(--mono);letter-spacing:.06em;
+  display:flex;align-items:center;gap:10px;white-space:nowrap;
+}
+.mh-center .cur-name{color:var(--muted);font-family:var(--sans);font-size:13px;letter-spacing:0}
+.mh-right{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.mh-btn{
+  font:500 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;
+  padding:6px 12px;border:1px solid var(--rule-strong);
+  transition:background .2s var(--ease),color .2s var(--ease);
+  white-space:nowrap;
+}
+.mh-btn:hover{background:var(--ink);color:var(--bg)}
+.mh-btn.acc{border-color:var(--accent);color:var(--accent)}
+.mh-btn.acc:hover{background:var(--accent);color:#fff}
+.prog-track{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.prog-bar{display:block;height:100%;width:0;background:var(--accent);transition:width .4s var(--ease)}
+
+/* ===== RIGHT VERTICAL INDEX RAIL ===== */
+.rail{
+  position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:40;
+  display:flex;flex-direction:column;gap:5px;
+}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:3px 4px;position:relative}
+.rail .tick{width:14px;height:1.5px;background:var(--rule-mid);transition:width .25s var(--ease),background .25s}
+.rail button:hover .tick{width:22px;background:var(--ink)}
+.rail button[aria-current="true"] .tick{width:28px;height:2.5px;background:var(--accent)}
+.rail .rnum{font:500 10.5px var(--mono);color:var(--muted)}
+.rail button[aria-current="true"] .rnum{color:var(--accent);font-weight:600}
+.rail .rlbl{
+  position:absolute;right:52px;top:50%;transform:translateY(-50%) translateX(6px);
+  background:var(--ink);color:var(--bg);padding:5px 10px;
+  font:500 12px var(--mono);white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .18s var(--ease),transform .18s var(--ease);
+}
+.rail button:hover .rlbl,.rail button:focus-visible .rlbl{opacity:1;transform:translateY(-50%) translateX(0)}
+
+/* ===== FLOATING PREV / NEXT PRESENTER ARROWS ===== */
+.pnav{
+  position:fixed;right:20px;bottom:18px;z-index:45;
+  display:flex;border:1px solid var(--rule-strong);background:var(--surface);
+}
+.pnav button{
+  width:38px;height:36px;display:grid;place-items:center;
+  font:600 15px var(--mono);transition:background .18s,color .18s;
+}
+.pnav button+button{border-left:1px solid var(--rule-strong)}
+.pnav button:hover{background:var(--ink);color:var(--bg)}
+
+/* ===== SLIDE ARCHITECTURE ===== */
+.slide{
+  min-height:100vh;
+  scroll-snap-align:start;
+  padding:calc(var(--nav-h) + 18px) 0 36px;
+  border-bottom:1px solid var(--rule-strong);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.slide.alt{background:var(--bg-alt)}
+.wrap{
+  max-width:1200px;width:100%;margin:0 auto;
+  padding:0 clamp(20px,5vw,66px);
+}
+
+.sh{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;
+  padding-bottom:8px;margin-bottom:14px;border-bottom:1px solid var(--rule);
+  position:relative;
+}
+.sh::after{
+  content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;
+  background:var(--ink);transform:scaleX(0);transform-origin:left;
+  transition:transform .85s var(--ease);
+}
+.slide.in .sh::after{transform:scaleX(1)}
+.sh-no{font:600 13px var(--mono);letter-spacing:.12em;color:var(--accent)}
+.sh-cat{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sh-bab{font:500 11.5px var(--mono);color:var(--muted);border:1px solid var(--rule-mid);padding:2px 9px}
+
+.slide h2{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(34px,4.2vw,54px);line-height:1.03;letter-spacing:-.015em;
+  max-width:22ch;margin-bottom:8px;
+}
+.slide h2 em{font-style:italic;color:var(--accent)}
+.lead{
+  color:var(--ink-2);font-size:17px;max-width:66ch;margin-bottom:16px;line-height:1.48;
+}
+
+.gist{
+  margin-top:16px;padding:12px 18px;
+  background:var(--surface);
+  border:1px solid var(--rule);border-left:3.5px solid var(--accent);
+  display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline;
+}
+.gist b{font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.gist p{font-size:16px;color:var(--ink);line-height:1.5}
+
+/* ===== SWISS GRID CONTAINERS ===== */
+.box{border:1px solid var(--rule-strong);background:var(--surface)}
+.g2{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid var(--rule-strong);background:var(--surface)}
+.g2>.cell+.cell{border-left:1px solid var(--rule-strong)}
+.g2eq{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule-strong);background:var(--surface)}
+.g2eq>.cell+.cell{border-left:1px solid var(--rule-strong)}
+.g2r{display:grid;grid-template-columns:1fr 1.18fr;border:1px solid var(--rule-strong);background:var(--surface)}
+.g2r>.cell+.cell{border-left:1px solid var(--rule-strong)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule-strong);background:var(--surface)}
+.g3>.cell+.cell{border-left:1px solid var(--rule-strong)}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule-strong);background:var(--surface)}
+.g4>.cell+.cell{border-left:1px solid var(--rule-strong)}
+.cell{padding:24px 26px;min-width:0}
+.cell.med{padding:18px 22px}
+.cell.tint{background:var(--bg-alt)}
+.rule-t{border-top:1px solid var(--rule);padding-top:16px;margin-top:16px}
+
+/* ===== TYPOGRAPHY UTILITIES ===== */
+.klabel{
+  font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:8px;display:block;
+}
+.knum{font-family:var(--mono);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kserif{font-family:var(--serif);font-weight:400;line-height:1.08}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.acc{color:var(--accent)}
+.pine{color:var(--pine)}
+.ochre{color:var(--ochre)}
+.t-sm{font-size:14.5px;line-height:1.55}
+.t-md{font-size:16px;line-height:1.55}
+
+.tag{
+  display:inline-block;padding:3px 9px;
+  font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--rule-mid);color:var(--ink);vertical-align:middle;
+}
+.tag.red{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.tag.pine{border-color:var(--pine);color:var(--pine);background:var(--pine-soft)}
+.tag.ochre{border-color:var(--ochre);color:var(--ochre);background:var(--ochre-soft)}
+.tag.ink{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ===== TABS & BUTTONS ===== */
+.tabs{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule-strong);background:var(--surface)}
+.tabs button{
+  font:500 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;
+  padding:9px 16px;border-right:1px solid var(--rule-strong);
+  transition:background .18s var(--ease),color .18s var(--ease);
+}
+.tabs button:last-child{border-right:0}
+.tabs button:hover{background:var(--bg-alt)}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tabs.acc button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 20px;font:600 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  background:var(--ink);color:var(--bg);border:1px solid var(--ink);
+  transition:background .2s var(--ease),color .2s var(--ease),transform .2s var(--ease);
+}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-1px)}
+.btn.outline{background:transparent;color:var(--ink)}
+.btn.outline:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.sm{padding:7px 13px;font-size:11.5px}
+
+/* ===== ANIMATIONS ===== */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes barX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes barY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes drawStroke{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes cellPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+
+.slide:not(.in) .rv,.slide:not(.in) .an-x,.slide:not(.in) .an-y,.slide:not(.in) .an-c{opacity:0}
+.slide.in .rv{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*55ms)}
+.slide.in .an-x{transform-origin:left;animation:barX .52s var(--ease) both;animation-delay:calc(var(--i,0)*24ms + 40ms)}
+.slide.in .an-y{transform-origin:bottom;animation:barY .48s var(--ease) both;animation-delay:calc(var(--i,0)*30ms + 40ms)}
+.slide.in .an-c{animation:cellPop .32s var(--ease) both;animation-delay:calc(var(--i,0)*11ms + 30ms)}
+.slide.in .an-stroke{stroke-dasharray:100;stroke-dashoffset:0;animation:drawStroke .8s var(--ease) both;animation-delay:calc(var(--i,0)*45ms + 50ms)}
+.swap-in{animation:rise .32s var(--ease) both}
+
+/* ===== COVER ===== */
+.cover{padding:calc(var(--nav-h) + 16px) 0 24px}
+.cover-grid{display:grid;grid-template-columns:1.18fr .96fr;border:1px solid var(--rule-strong);background:var(--surface)}
+.cover-left{padding:clamp(24px,3.2vw,42px);border-right:1px solid var(--rule-strong);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.cover-eyebrow{display:flex;align-items:center;gap:10px;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.cover-eyebrow::before{content:"";width:24px;height:1.5px;background:var(--accent)}
+.cover h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,5vw,70px);line-height:.98;letter-spacing:-.02em;margin:10px 0 14px}
+.cover h1 em{font-style:italic;color:var(--accent)}
+.cover-meta{font-size:16.5px;color:var(--ink-2);max-width:44ch;line-height:1.55}
+.cover-team{border-top:1px solid var(--rule);padding-top:14px;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.cover-right{display:flex;flex-direction:column;justify-content:space-between;background:var(--bg)}
+.tapestry-wrap{padding:18px 22px 14px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.tapestry{
+  display:grid;grid-template-columns:repeat(17,1fr);gap:2.5px;
+  padding:8px;background:var(--surface);border:1px solid var(--rule-strong);
+  max-width:410px;width:100%;margin:8px auto 0;
+}
+.tapestry i{aspect-ratio:1.35;display:block;cursor:crosshair;transition:transform .14s var(--ease)}
+.tapestry i:hover{transform:scale(1.45);z-index:5;outline:1.5px solid var(--ink);position:relative}
+.tap-lgd{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:10px;font:500 11.5px var(--mono);color:var(--muted);align-items:center}
+.tap-lgd span{display:inline-flex;align-items:center;gap:5px}
+.tap-lgd b{width:10px;height:10px;display:inline-block;border:1px solid var(--rule-mid)}
+
+.cover-kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule-strong);background:var(--surface)}
+.cover-kpis>div{padding:14px 16px;border-right:1px solid var(--rule-strong)}
+.cover-kpis>div:last-child{border-right:0}
+.cover-kpis .knum{font-size:clamp(24px,2.5vw,32px);display:block;margin-bottom:4px}
+.cover-kpis small{font-size:12.5px;color:var(--muted);line-height:1.3;display:block}
+
+/* ===== CLEAN BIG COMPONENTS ===== */
+.big-list{list-style:none;padding:0;display:grid;gap:0}
+.big-list li{
+  display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:baseline;
+  padding:13px 0;border-bottom:1px solid var(--rule);
+}
+.big-list li:last-child{border-bottom:0}
+.big-list .bno{font:600 13px var(--mono);color:var(--accent)}
+
+.step-btn{
+  display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;
+  width:100%;text-align:left;padding:15px 16px;border-bottom:1px solid var(--rule);
+  transition:background .18s;
+}
+.step-btn:last-child{border-bottom:0}
+.step-btn:hover{background:var(--bg-alt)}
+.step-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.step-btn[aria-pressed="true"] .muted{color:#C8C4BA}
+.step-btn[aria-pressed="true"] .bno{color:#FF7B63}
+
+.hbar-big{padding:12px 0;border-bottom:1px solid var(--rule)}
+.hbar-big:last-child{border-bottom:0}
+.hbar-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}
+.hbar-track{height:16px;background:var(--bg-alt);position:relative;overflow:hidden}
+.hbar-fill{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.hbar-fill.acc{background:var(--accent)}
+.hbar-fill.pine{background:var(--pine)}
+.hbar-fill.stone{background:var(--stone)}
+.hbar-cut{position:absolute;top:0;bottom:0;width:2px;background:var(--accent);z-index:2}
+
+/* Scale ruler */
+.scale-ruler{position:relative;padding:30px 0 36px;margin:10px 0 22px}
+.sr-track{height:14px;background:var(--bg-alt);border:1px solid var(--rule-mid);position:relative}
+.sr-fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.sr-mark{position:absolute;top:-28px;transform:translateX(-50%);font:600 12px var(--mono);white-space:nowrap}
+.sr-mark::after{content:"";display:block;width:1.5px;height:24px;margin:3px auto 0;background:currentColor}
+.sr-mark.bot{top:auto;bottom:-30px}
+.sr-mark.bot::after{display:none}
+.sr-mark.bot::before{content:"";display:block;width:1.5px;height:16px;margin:0 auto 3px;background:currentColor}
+.sr-ticks{display:flex;justify-content:space-between;margin-top:30px;font:500 11.5px var(--mono);color:var(--muted)}
+
+/* Slide 04 Item rows */
+.ic-row{
+  display:grid;grid-template-columns:42px minmax(145px,215px) 1fr 94px;
+  gap:10px;align-items:center;padding:10px 10px;width:100%;text-align:left;
+  border-bottom:1px solid var(--rule);transition:background .15s;
+}
+.ic-row.compact{padding:5.5px 8px;font-size:13.5px}
+.ic-row:hover{background:var(--bg-alt)}
+.ic-row[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.ic-track{position:relative;height:18px;background:var(--bg-alt)}
+.ic-fill{position:absolute;left:0;top:2px;bottom:2px;background:var(--ink)}
+.ic-fill.lo{background:var(--accent)}
+.ic-fill.hi{background:var(--pine)}
+.ic-target{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--accent);z-index:2}
+
+.dist6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:14px 0 12px}
+.dist6>div{display:flex;flex-direction:column;align-items:center}
+.dist6 .col-box{height:112px;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;border-bottom:1.5px solid var(--rule-strong);padding-bottom:1px}
+.dist6 .bar{width:100%;background:var(--ink);min-height:3px}
+.dist6 .bar.low{background:var(--accent)}
+.dist6 .bar.hi{background:var(--pine)}
+.dist6 .cnt{font:600 12.5px var(--mono);line-height:1}
+.dist6 .sc{font:500 12px var(--mono);color:var(--muted);padding-top:6px;white-space:nowrap}
+
+/* Fishbone */
+.fish-svg{width:100%;height:auto;display:block;overflow:visible}
+.fish-node{cursor:pointer}
+.fish-node rect{fill:var(--surface);stroke:var(--ink);stroke-width:1.4;transition:fill .2s,stroke .2s}
+.fish-node text{font-family:var(--mono);font-size:11px;font-weight:600;fill:var(--ink);transition:fill .2s}
+.fish-node:hover rect,.fish-node.on rect{fill:var(--accent);stroke:var(--accent)}
+.fish-node:hover text,.fish-node.on text{fill:#fff}
+.fish-node.on .bone{stroke:var(--accent);stroke-width:2.5}
+.bone{stroke:var(--ink);stroke-width:1.4;transition:stroke .2s}
+
+/* USG */
+.usg-row{
+  display:grid;grid-template-columns:46px minmax(150px,220px) 1fr 52px;
+  gap:12px;align-items:center;padding:13px 10px;width:100%;text-align:left;
+  border-bottom:1px solid var(--rule);transition:background .15s;
+}
+.usg-row:hover,.usg-row[aria-pressed="true"]{background:var(--bg-alt)}
+.usg-row[aria-pressed="true"]{box-shadow:inset 3.5px 0 0 var(--accent)}
+.usg-track{position:relative;height:26px;background:var(--bg-alt);display:flex}
+.usg-seg{height:100%;display:grid;place-items:center;font:600 11.5px var(--mono);color:#fff}
+.usg-cut{position:absolute;top:-6px;bottom:-6px;left:80%;border-left:2px dashed var(--accent);pointer-events:none}
+
+/* Program cards */
+.prog-tabs{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--rule-strong);background:var(--surface);margin-bottom:16px}
+.prog-tabs button{
+  padding:14px 12px;text-align:left;border-right:1px solid var(--rule-strong);
+  transition:background .18s,color .18s;
+}
+.prog-tabs button:last-child{border-right:0}
+.prog-tabs button:hover{background:var(--bg-alt)}
+.prog-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.prog-tabs button[aria-pressed="true"] .klabel{color:#FF7B63}
+.prog-tabs strong{font-size:14px;line-height:1.25;display:block}
+
+/* Gantt */
+.gantt-wrap{overflow-x:auto;border:1px solid var(--rule-strong);background:var(--surface)}
+.gantt{
+  display:grid;grid-template-columns:56px minmax(200px,270px) repeat(12,minmax(42px,1fr));
+  min-width:820px;font-size:14px;
+}
+.gantt.dense{font-size:12.5px}
+.gantt .gh{
+  font:600 11.5px var(--mono);text-align:center;padding:10px 4px;
+  border-bottom:1.5px solid var(--ink);border-right:1px solid var(--rule);background:var(--bg);
+}
+.gantt .gh.gate{background:var(--accent-soft);color:var(--accent)}
+.gantt .gh.cal{background:var(--ochre-soft);color:var(--ochre)}
+.gantt .gr-code,.gantt .gr-name{
+  padding:11px 10px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);
+  display:flex;align-items:center;
+}
+.gantt.dense .gr-code,.gantt.dense .gr-name{padding:6px 8px}
+.gantt .gr-code{font:600 12.5px var(--mono);color:var(--accent);justify-content:center}
+.gantt .gc{
+  border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);
+  padding:8px 3px;display:flex;align-items:center;
+}
+.gantt.dense .gc{padding:5px 3px}
+.gantt .gc.gate{background:var(--accent-soft)}
+.gantt .gc.dim{opacity:.22}
+.gantt .gbar{width:100%;height:18px;display:block}
+.gantt.dense .gbar{height:13px}
+.gbar.p1{background:var(--accent)}.gbar.p2{background:var(--ink)}.gbar.p3{background:var(--pine)}
+.gbar.p4{background:var(--slate)}.gbar.p5{background:var(--ochre)}.gbar.p6{background:#244B73}.gbar.pm{background:var(--stone)}
+
+/* Tables (Q&A tabs & modal) */
+.tbl-wrap{overflow-x:auto}
+.etbl{width:100%;font-size:14px}
+.etbl th{
+  font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  text-align:left;padding:10px 10px;border-bottom:1.5px solid var(--ink);
+  color:var(--muted);background:var(--bg);white-space:nowrap;
+}
+.etbl td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.etbl tr:last-child td{border-bottom:0}
+.etbl tbody tr:hover td{background:var(--bg-alt)}
+
+.raci-badge{display:inline-grid;place-items:center;width:28px;height:24px;font:600 11px var(--mono);border:1px solid var(--rule)}
+.raci-badge.A{background:var(--accent);color:#fff;border-color:var(--accent)}
+.raci-badge.AR{background:var(--ink);color:var(--bg);border-color:var(--ink);width:34px}
+.raci-badge.R{background:var(--bg-alt);color:var(--ink);border-color:var(--ink)}
+.raci-badge.C{color:var(--pine);border-color:var(--pine)}
+.raci-badge.I{color:var(--muted)}
+
+.rpicker{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.rpicker button{padding:9px 4px;border:1px solid var(--rule-mid);text-align:center;font:600 12px var(--mono);transition:all .15s}
+.rpicker button small{display:block;font-weight:400;font-size:10.5px;opacity:.8}
+.rpicker button.lo{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.rpicker button.hi{border-color:var(--pine);background:var(--pine-soft);color:var(--pine)}
+.rpicker button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Tooltip & Modals */
+#tip{
+  position:fixed;z-index:90;pointer-events:none;opacity:0;
+  background:var(--ink);color:var(--bg);padding:7px 11px;
+  font:500 12px var(--mono);line-height:1.4;max-width:320px;
+  transition:opacity .12s;border-left:2.5px solid var(--accent);
+}
+dialog{
+  border:1.5px solid var(--ink);padding:0;background:var(--bg);color:var(--ink);
+  max-width:min(1140px,95vw);width:100%;max-height:90vh;overflow:hidden;
+}
+dialog::backdrop{background:rgba(20,20,19,.72);backdrop-filter:blur(3px)}
+.dlg-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 22px;border-bottom:1px solid var(--ink);background:var(--surface)}
+.dlg-h h3{font-family:var(--serif);font-size:30px;font-weight:400}
+.dlg-x{width:36px;height:36px;border:1px solid var(--ink);font:500 18px var(--mono);display:grid;place-items:center}
+.dlg-x:hover{background:var(--ink);color:var(--bg)}
+.dlg-b{padding:22px;overflow:auto;max-height:calc(90vh - 68px)}
+
+.raw-tbl{width:100%;font:500 11.5px var(--mono);min-width:860px}
+.raw-tbl th,.raw-tbl td{border:1px solid var(--rule);padding:5px;text-align:center}
+.raw-tbl th{background:var(--bg-alt);font-weight:600}
+.raw-tbl td:nth-child(2){text-align:left;font-family:var(--sans);font-size:12px}
+.sc1{background:#D9381E;color:#fff;font-weight:600}.sc2{background:#D9381E33;color:#8E1E0B}
+.sc3{background:#96671422;color:#6E4B0A}.sc4{background:transparent}
+.sc5{background:#24543E18;color:#1D4432}.sc6{background:#141413;color:#F7F5F0;font-weight:600}
+
+.foot{
+  padding:20px clamp(20px,5vw,66px);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
+  font:400 12.5px var(--mono);color:var(--muted);background:var(--surface);
+}
+
+@media(max-width:1160px){.mh-sub{display:none}}
+@media(max-width:1040px){.pnav{display:none}}
+@media(max-width:960px){
+  .cover-grid,.g2,.g2eq,.g2r,.g3,.g4{grid-template-columns:1fr}
+  .cover-left,.g2>.cell+.cell,.g2eq>.cell+.cell,.g2r>.cell+.cell,.g3>.cell+.cell,.g4>.cell+.cell{border-left:0;border-right:0;border-top:1px solid var(--rule-strong)}
+  .cover-kpis{grid-template-columns:repeat(2,1fr)}
+  .cover-kpis>div{border-bottom:1px solid var(--rule-strong)}
+  .prog-tabs{grid-template-columns:repeat(3,1fr)}
+  .rail{display:none}
+  .mh-center .cur-name{display:none}
+  .masthead{grid-template-columns:auto 1fr auto}
+  .mh-center{justify-content:center}
+}
+@media(max-width:680px){
+  .mh-brand .mh-inst,.mh-btn.hid{display:none}
+  .prog-tabs,.cover-kpis{grid-template-columns:1fr 1fr}
+  .ic-row{grid-template-columns:36px 120px 1fr 72px}
+  .usg-row{grid-template-columns:38px 120px 1fr 42px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .slide:not(.in) .rv,.slide:not(.in) .an-x,.slide:not(.in) .an-y,.slide:not(.in) .an-c{opacity:1}
+  .sh::after{transform:scaleX(1)!important}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mh-left">
+    <span class="mh-brand"><i></i>Kelompok 4<span class="mh-inst"> · Polteknaker</span></span>
+    <span class="mh-sub">PT Sawit Nusantara (Persero) · UWES-17</span>
+  </div>
+  <div class="mh-center">
+    <span id="mhIdx">00 / 13</span>
+    <span class="cur-name" id="mhName">Sampul</span>
+  </div>
+  <div class="mh-right">
+    <button class="mh-btn acc" data-a="openApp">Lampiran Q&A</button>
+    <button class="mh-btn hid" data-a="full">Layar Penuh</button>
+    <button class="mh-btn" data-a="openHelp">Panduan</button>
+  </div>
+  <div class="prog-track"><b class="prog-bar" id="progBar"></b></div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Navigasi slide"></nav>
+<div class="pnav" aria-label="Navigasi cepat">
+  <button data-a="prev" title="Slide sebelumnya (←)">←</button>
+  <button data-a="next" title="Slide berikutnya (→)">→</button>
+</div>
+<main id="main"></main>
+<div id="tip" role="tooltip"></div>
+
+<dialog id="dlgApp" aria-label="Lampiran Data & Q&A"></dialog>
+<dialog id="dlgDetail" aria-label="Detail Materi"></dialog>
+<dialog id="dlgHelp" aria-label="Panduan Presentasi">
+  <div class="dlg-h">
+    <h3>Panduan Presentasi</h3>
+    <button class="dlg-x" data-a="closeDlg" aria-label="Tutup">×</button>
+  </div>
+  <div class="dlg-b">
+    <div class="g2eq">
+      <div class="cell">
+        <span class="klabel">Pintasan Keyboard</span>
+        <table class="etbl">
+          <tbody>
+            <tr><td class="mono"><b>→</b> / <b>↓</b></td><td>Slide berikutnya</td></tr>
+            <tr><td class="mono"><b>←</b> / <b>↑</b></td><td>Slide sebelumnya</td></tr>
+            <tr><td class="mono"><b>F</b></td><td>Layar Penuh</td></tr>
+            <tr><td class="mono"><b>D</b></td><td>Buka Lampiran Q&A (Data 24×17, 31 Pos Biaya, 21 Kegiatan)</td></tr>
+            <tr><td class="mono"><b>Home</b> / <b>End</b></td><td>Sampul / Penutup</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cell tint">
+        <span class="klabel">Prinsip Desain Presentasi Ini</span>
+        <ul class="t-sm" style="padding-left:18px;display:grid;gap:8px">
+          <li><b>Satu fokus per layar:</b> Angka besar dan poin inti langsung tampil di depan agar audiens cepat paham.</li>
+          <li><b>Rincian siap saat ditanya:</b> Tabel panjang (17 butir, 21 kegiatan, 12 risiko, RACI, 31 pos biaya, data mentah) tersimpan rapi di balik tab & tombol <b>Lampiran Q&A</b>.</li>
+          <li><b>Bahasa disederhanakan & konsisten:</b> Istilah teknis sudah diterjemahkan ke bahasa lugas, dan 4 inkonsistensi kecil di naskah (Gallup Q12 di Bab I, 18+3 kegiatan, 12 risiko, asumsi ±600 pekerja) sudah diselaraskan.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* =========================================================================
+   DATA LENGKAP — PT SAWIT NUSANTARA (PERSERO) · KELOMPOK 4 (UWES-17, N=24)
+   ========================================================================= */
+const TARGET = 4.67;
+
+const ITEMS = [
+  {c:"B1", d:"V", s:"Berenergi di tempat kerja", q:"Saya merasa berenergi saat berada di tempat kerja."},
+  {c:"B2", d:"V", s:"Kuat dan bertenaga", q:"Saya merasa kuat dan bertenaga ketika mengerjakan pekerjaan saya."},
+  {c:"B3", d:"V", s:"Semangat berangkat kerja", q:"Saat bangun tidur di pagi hari, saya merasa bersemangat untuk berangkat bekerja."},
+  {c:"B4", d:"V", s:"Tahan bekerja lama", q:"Saya mampu bekerja dalam waktu yang lama tanpa mudah kehabisan tenaga."},
+  {c:"B5", d:"V", s:"Kuat secara mental", q:"Saya tetap kuat secara mental dalam menghadapi pekerjaan."},
+  {c:"B6", d:"V", s:"Tekun meski sulit", q:"Saya tetap tekun menyelesaikan pekerjaan, meskipun menghadapi kesulitan."},
+  {c:"B7", d:"D", s:"Bermakna dan bertujuan", q:"Saya merasa pekerjaan yang saya lakukan memiliki makna dan tujuan."},
+  {c:"B8", d:"D", s:"Antusias bekerja", q:"Saya merasa antusias dalam menjalankan pekerjaan."},
+  {c:"B9", d:"D", s:"Memberi inspirasi", q:"Pekerjaan yang saya lakukan memberikan inspirasi bagi saya."},
+  {c:"B10", d:"D", s:"Bangga dengan pekerjaan", q:"Saya merasa bangga dengan pekerjaan yang saya lakukan."},
+  {c:"B11", d:"D", s:"Tantangan menarik", q:"Saya merasa pekerjaan saya memberikan tantangan yang menarik."},
+  {c:"B12", d:"A", s:"Waktu terasa cepat", q:"Saya merasa waktu berlalu begitu cepat ketika sedang bekerja."},
+  {c:"B13", d:"A", s:"Fokus penuh", q:"Ketika bekerja, saya begitu fokus hingga kurang memperhatikan hal-hal lain di sekitar saya."},
+  {c:"B14", d:"A", s:"Senang berkonsentrasi", q:"Saya merasa senang ketika dapat bekerja dengan penuh konsentrasi dan intensitas."},
+  {c:"B15", d:"A", s:"Larut dalam pekerjaan", q:"Saya merasa benar-benar larut dalam pekerjaan yang sedang saya lakukan."},
+  {c:"B16", d:"A", s:"Menikmati pekerjaan", q:"Ketika bekerja, saya sering begitu menikmati pekerjaan hingga terbawa suasana."},
+  {c:"B17", d:"A", s:"Sulit melepas pikiran*", q:"Saya merasa sulit untuk melepaskan pikiran dari pekerjaan saya."}
+];
+
+const DIMS = [
+  {k:"V", name:"Energi & Daya Tahan", en:"Vigor", idx:[0,1,2,3,4,5], alpha:"0,899", desc:"Semangat memulai hari dan ketahanan bekerja lama tanpa cepat lelah."},
+  {k:"D", name:"Makna & Kebanggaan", en:"Dedication", idx:[6,7,8,9,10], alpha:"0,939", desc:"Merasa pekerjaan bermanfaat, menantang, membanggakan, dan menginspirasi."},
+  {k:"A", name:"Fokus & Penghayatan", en:"Absorption", idx:[11,12,13,14,15,16], alpha:"0,909", desc:"Terlibat penuh dan larut bekerja sampai waktu terasa cepat berlalu."}
+];
+
+const RESP = [
+  {id:"R01", sh:"HI", bag:"Hubungan Industrial", grp:"SDM & Hubungan Industrial", ten:"1–2 tahun", a:[4,5,4,3,5,5,5,5,5,6,6,4,6,6,4,4,4]},
+  {id:"R02", sh:"HI", bag:"Hubungan Industrial", grp:"SDM & Hubungan Industrial", ten:"1–2 tahun", a:[3,5,2,3,3,4,4,5,5,5,5,4,4,4,4,4,4]},
+  {id:"R03", sh:"Rekrut", bag:"Rekrutmen", grp:"SDM & Hubungan Industrial", ten:"< 1 tahun", a:[6,6,6,3,5,5,5,5,5,5,5,5,5,5,5,5,6]},
+  {id:"R04", sh:"Rekrut", bag:"Rekrutmen", grp:"SDM & Hubungan Industrial", ten:"1–2 tahun", a:[6,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4]},
+  {id:"R05", sh:"GA", bag:"General Affair", grp:"SDM & Hubungan Industrial", ten:"1–2 tahun", a:[3,3,3,3,2,4,4,4,4,4,4,4,4,4,5,4,4]},
+  {id:"R06", sh:"GA", bag:"General Affair", grp:"SDM & Hubungan Industrial", ten:"1–2 tahun", a:[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5]},
+  {id:"R07", sh:"Pengad", bag:"Pengadaan", grp:"Lainnya (Pengadaan, Risiko, Bisnis)", ten:"< 1 tahun", a:[4,4,4,4,3,3,3,4,4,4,6,6,5,5,5,5,5]},
+  {id:"R08", sh:"OD", bag:"Organization Dev. (OD)", grp:"SDM & Hubungan Industrial", ten:"< 1 tahun", a:[6,5,5,6,5,4,4,4,1,4,4,4,5,5,5,5,5]},
+  {id:"R09", sh:"OD", bag:"Organization Dev. (OD)", grp:"SDM & Hubungan Industrial", ten:"1–2 tahun", a:[3,3,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5]},
+  {id:"R10", sh:"Pers", bag:"Personalia", grp:"SDM & Hubungan Industrial", ten:"1–2 tahun", a:[4,5,5,4,2,4,4,4,4,4,5,5,5,5,5,5,5]},
+  {id:"R11", sh:"Pers", bag:"Personalia", grp:"SDM & Hubungan Industrial", ten:"1–2 tahun", a:[4,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4]},
+  {id:"R12", sh:"Payroll", bag:"Payroll", grp:"SDM & Hubungan Industrial", ten:"1–2 tahun", a:[4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4]},
+  {id:"R13", sh:"Payroll", bag:"Payroll", grp:"SDM & Hubungan Industrial", ten:"1–2 tahun", a:[5,5,5,4,4,4,5,5,5,6,6,5,6,6,6,6,2]},
+  {id:"R14", sh:"MK", bag:"Manajemen Kinerja", grp:"SDM & Hubungan Industrial", ten:"1–2 tahun", a:[5,5,4,4,4,4,5,4,5,5,4,5,5,4,5,5,3]},
+  {id:"R15", sh:"Keu", bag:"Keuangan", grp:"Keuangan & Perpajakan", ten:"1–2 tahun", a:[4,5,2,5,5,5,5,5,5,5,5,5,5,5,5,4,5]},
+  {id:"R16", sh:"Pajak", bag:"Pajak", grp:"Keuangan & Perpajakan", ten:"1–2 tahun", a:[3,4,5,5,6,6,3,3,1,4,4,4,4,4,4,4,4]},
+  {id:"R17", sh:"MRisk", bag:"Manajemen Risiko", grp:"Lainnya (Pengadaan, Risiko, Bisnis)", ten:"1–2 tahun", a:[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]},
+  {id:"R18", sh:"HKL", bag:"Hub. Kementerian/Lembaga", grp:"Hubungan Kelembagaan", ten:"1–2 tahun", a:[3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2]},
+  {id:"R19", sh:"Litig", bag:"Litigasi–Hukum", grp:"Hukum & Kepatuhan", ten:"< 1 tahun", a:[5,6,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5]},
+  {id:"R20", sh:"Hukum", bag:"Hukum", grp:"Hukum & Kepatuhan", ten:"1–2 tahun", a:[6,6,6,6,6,6,6,5,5,6,6,2,6,6,5,5,5]},
+  {id:"R21", sh:"HKel", bag:"Hub. Kelembagaan", grp:"Hubungan Kelembagaan", ten:"1–2 tahun", a:[4,4,4,4,4,4,4,4,4,4,4,4,3,4,4,4,4]},
+  {id:"R22", sh:"Kepat", bag:"Kepatuhan & Keberlanjutan", grp:"Hukum & Kepatuhan", ten:"1–2 tahun", a:[4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4]},
+  {id:"R23", sh:"Bisnis", bag:"Bisnis", grp:"Lainnya (Pengadaan, Risiko, Bisnis)", ten:"1–2 tahun", a:[2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4]},
+  {id:"R24", sh:"MK", bag:"Manajemen Kinerja", grp:"SDM & Hubungan Industrial", ten:"1–2 tahun", a:[4,4,4,5,5,5,5,5,5,4,4,3,3,4,4,4,4]}
+];
+
+const sum = a => a.reduce((s,v)=>s+v,0);
+const mean = a => sum(a)/a.length;
+const sdSample = a => { const m=mean(a); return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1)); };
+const fmt = (n,d=2) => n.toFixed(d).replace(".",",");
+const pct = (a,b) => fmt((a/b)*100,1)+"%";
+const rp = n => "Rp "+n.toLocaleString("id-ID");
+
+RESP.forEach(r=>{
+  r.V = sum(r.a.slice(0,6)); r.Vm = r.V/6;
+  r.D = sum(r.a.slice(6,11)); r.Dm = r.D/5;
+  r.A = sum(r.a.slice(11,17)); r.Am = r.A/6;
+  r.tot = sum(r.a); r.m = r.tot/17;
+  r.uniform = r.a.every(v=>v===r.a[0]);
+  r.uwes = r.m<=1.93?"Sangat rendah":r.m<=3.06?"Rendah":r.m<=4.66?"Menengah":r.m<=5.53?"Tinggi":"Sangat tinggi";
+});
+
+const TOT_MEAN = mean(RESP.map(r=>r.tot));
+const TOT_SD = sdSample(RESP.map(r=>r.tot));
+const ITEM_MEAN_ALL = sum(RESP.map(r=>r.tot))/(RESP.length*17);
+
+RESP.forEach(r=>{
+  const x = r.tot;
+  r.rel = x > TOT_MEAN + 1.5*TOT_SD ? "Sangat tinggi"
+        : x > TOT_MEAN + 0.5*TOT_SD ? "Tinggi"
+        : x > TOT_MEAN - 0.5*TOT_SD ? "Sedang"
+        : x >= TOT_MEAN - 1.5*TOT_SD ? "Rendah" : "Sangat rendah";
+});
+
+const ITEM_STATS = ITEMS.map((it,j)=>{
+  const vals = RESP.map(r=>r.a[j]);
+  const counts = [0,0,0,0,0,0,0];
+  vals.forEach(v=>counts[v]++);
+  const m = mean(vals);
+  return {...it, j, vals, counts, m, sd:sdSample(vals), gap:TARGET-m, hiPct:(counts[5]+counts[6])/RESP.length*100, loCnt:counts[1]+counts[2]+counts[3]};
+});
+
+const DIM_STATS = DIMS.map(d=>{
+  const totals = RESP.map(r=>sum(d.idx.map(j=>r.a[j])));
+  const allAns = RESP.flatMap(r=>d.idx.map(j=>r.a[j]));
+  const mPer = mean(allAns);
+  const belowT = RESP.filter(r=>mean(d.idx.map(j=>r.a[j]))<TARGET).length;
+  const lo = allAns.filter(v=>v<=3).length;
+  const mid = allAns.filter(v=>v===4).length;
+  const hi = allAns.filter(v=>v>=5).length;
+  return {...d, mTot:mean(totals), sdTot:sdSample(totals), mPer, gap:TARGET-mPer, belowT, loPct:lo/allAns.length*100, midPct:mid/allAns.length*100, hiPct:hi/allAns.length*100};
+});
+
+const ITEM_NOTES = {
+  B1:"Energi harian di tempat kerja masih di level menengah (7 orang menjawab ≤ 3).",
+  B2:"Butir terkuat di dimensi Energi: separuh responden (50%) memberi skor 5–6.",
+  B3:"Salah satu titik terlemah (4,08): 7 pekerja kurang bersemangat saat berangkat kerja pagi.",
+  B4:"Daya tahan kerja paling tertahan — hanya 29,2% memberi skor 5–6 (terendah dari 17 butir).",
+  B5:"Ketahanan mental beragam (8 responden masih di skor ≤ 3).",
+  B6:"Ketekunan menghadapi kesulitan relatif terjaga (4,25).",
+  B7:"Sebagian besar merasa pekerjaan bermakna, namun masih di bawah patokan 4,67.",
+  B8:"Antusiasme kerja cukup stabil di level menengah.",
+  B9:"Skor terendah (4,04) & kesenjangan terbesar (0,63). Satu-satunya butir yang mendapat skor 1 (R08 & R16) — bukti rasa terinspirasi tidak merata.",
+  B10:"Modal kuat: pekerja bangga terhadap pekerjaannya (hanya 3 orang skor ≤ 3).",
+  B11:"Skor tertinggi di seluruh survei (4,50) — pekerjaan sudah terasa menantang dan menarik.",
+  B12:"Persepsi waktu cepat berlalu berada di level menengah (4,17).",
+  B13:"Separuh responden (50%) merasa sangat fokus penuh saat bekerja.",
+  B14:"Peringkat ke-2 tertinggi (4,46): pekerja senang berkonsentrasi penuh.",
+  B15:"50% responden merasa benar-benar larut dalam pekerjaannya.",
+  B16:"Konsisten positif: mayoritas pekerja menikmati ritme kerjanya.",
+  B17:"Butir bermata dua: bisa tanda sangat menikmati kerja, atau beban pikiran yang terbawa pulang. 11 pekerja (45,8%) punya fokus tinggi tapi energinya lebih rendah."
+};
+
+const GROUPS_ORDER = [
+  "Hukum & Kepatuhan",
+  "SDM & Hubungan Industrial",
+  "Keuangan & Perpajakan",
+  "Lainnya (Pengadaan, Risiko, Bisnis)",
+  "Hubungan Kelembagaan"
+];
+
+const segStats = fn => {
+  const list = RESP.filter(fn);
+  return {n:list.length, V:mean(list.map(r=>r.Vm)), D:mean(list.map(r=>r.Dm)), A:mean(list.map(r=>r.Am)), M:mean(list.map(r=>r.m)), T:mean(list.map(r=>r.tot)), gap:TARGET-mean(list.map(r=>r.m))};
+};
+
+const FISHBONE = [
+  {k:"tuntutan", lbl:"Tuntutan Kerja", pos:"top", x:240, items:["Beban dan tenggat tiap unit belum terpetakan terukur.","Pikiran kerja berisiko terbawa ke waktu istirahat (B17).","Tekanan adaptasi ritme kerja pasca-transformasi 2025."]},
+  {k:"sdkerja", lbl:"Sumber Daya Kerja", pos:"top", x:470, items:["Dukungan dan umpan balik atasan belum terukur konsisten.","Mekanisme pengakuan & apresiasi belum terlihat jelas.","Pelatihan lanjutan & jalur karier belum terpetakan."]},
+  {k:"sdpribadi", lbl:"Sumber Daya Pribadi", pos:"top", x:700, items:["Pemulihan energi tertinggal dari fokus (45,8% responden).","Antusiasme awal memudar memasuki tahun kedua kerja.","Rasa terinspirasi tidak merata antarpekerja (B9)."]},
+  {k:"org", lbl:"Organisasi & Pimpinan", pos:"bot", x:240, items:["Penataan struktur pasca-transformasi 2025 masih berjalan.","Kejelasan peran antarbagian belum sepenuhnya seragam.","Tugas harian belum merata dihubungkan ke mandat PSN."]},
+  {k:"sdm", lbl:"Pengelolaan SDM", pos:"bot", x:470, items:["Belum terlihat pendampingan khusus pasca-orientasi.","Program pengelolaan keterlekatan belum sistematis.","Belum ada pemantauan keterlekatan rutin per unit."]},
+  {k:"budaya", lbl:"Lingkungan & Budaya", pos:"bot", x:700, items:["Dukungan antarrekan kerja belum diukur langsung.","Iklim kerja bervariasi tajam pada sebagian unit kecil.","Belum ada norma bersama soal batas jam kerja & istirahat."]}
+];
+
+const PROBLEMS = [
+  {code:"M1", short:"Energi & daya tahan tertinggal", u:5, s:4, g:4, prio:"Prioritas Utama #1",
+   ev:"Vigor 4,17 (terlemah) · 75% responden di bawah target.", sup:"Sedang",
+   root:"Belum ada pemetaan beban kerja & mekanisme pemulihan energi.",
+   val:"Wawancara beban kerja + cek data lembur & cuti (P1).",
+   whys:["Semangat pagi (B3) & tahan kerja lama (B4) hanya 4,08.","Energi terkuras lebih cepat dari pemulihannya (11 org: energi < fokus).","Tuntutan penyesuaian tinggi pasca-transformasi 2025.","Beban kerja tiap unit belum terpetakan secara merata.","Belum ada mekanisme rutin memantau beban & pemulihan energi."]},
+  {code:"M3", short:"Skor turun di tahun ke-1–2", u:4, s:5, g:4, prio:"Prioritas Utama #2",
+   ev:"Skor 4,13 vs <1 th (4,88) · Semua 5 responden rendah di sini.", sup:"Lemah–Sedang",
+   root:"Dukungan karier, pendampingan, & apresiasi pasca-orientasi belum terlihat.",
+   val:"Wawancara pekerja 1–2 th + telaah pelatihan & jalur karier (P1).",
+   whys:["Pekerja 1–2 th (4,13) tertinggal jauh dari pekerja < 1 th (4,88).","Antusiasme awal memudar saat tugas berubah menjadi rutinitas.","Rasa memiliki terhadap peran kerja belum terbentuk penuh.","Pelatihan lanjutan & arah karier belum terlihat jelas oleh pekerja.","Belum ada program keterlibatan khusus memasuki tahun kedua."]},
+  {code:"M4", short:"Kesenjangan di unit tertentu", u:5, s:3, g:3, prio:"Prioritas Kedua #3",
+   ev:"Hub. Kelembagaan 3,12 & Lainnya 3,55 (n kecil: 2–3 org).", sup:"Lemah",
+   root:"Keterlekatan belum dipantau per unit sehingga ketimpangan tak terdeteksi.",
+   val:"Percakapan tertutup dengan fasilitator netral + perluas sampel survei.",
+   whys:["Beberapa unit berada di sekitar/bawah titik tengah (R18 = 2,29).","Pengalaman kerja tiap unit berbeda dalam peran, beban, & atasan.","Unit hasil penataan ulang 2025 menghadapi adaptasi tidak seragam.","Perbedaan kondisi antarunit belum terdeteksi berkala.","Keterlekatan belum menjadi indikator rutin di tiap bagian."]},
+  {code:"M2", short:"Kurang terinspirasi (B9)", u:3, s:3, g:3, prio:"Prioritas Kedua #4",
+   ev:"B9 terendah (4,04) · Satu-satunya skor 1 (R08 & R16).", sup:"Lemah–Sedang",
+   root:"Kaitan tugas harian ke mandat PSN & apresiasi belum konsisten.",
+   val:"FGD makna kerja & telaah mekanisme penghargaan yang ada (P1).",
+   whys:["B9 terpolarisasi tajam (SD 1,30): 6 orang ≤ 3 termasuk dua skor 1.","Tugas terasa menantang (4,50), tapi kaitan ke tujuan besar belum terasa.","Mandat PSN & visi-misi belum diterjemahkan ke kontribusi tiap unit.","Komunikasi pasca-transformasi masih berfokus pada penataan struktur.","Umpan balik & pengakuan atas kontribusi belum berjalan konsisten."]},
+  {code:"M5", short:"Pikiran kerja terbawa pulang (B17)", u:2, s:3, g:3, prio:"Digabung ke M1",
+   ev:"45,8% responden fokusnya tinggi tapi energinya lebih rendah.", sup:"Lemah",
+   root:"Belum ada norma batas jam kerja & komunikasi di luar jam kerja.",
+   val:"Tambahkan pertanyaan jam kerja & keseimbangan hidup di survei P6.",
+   whys:["Hampir separuh pekerja larut bekerja namun energinya tertinggal.","Skor tinggi B17 diduga sebagian berupa beban pikiran terbawa pulang.","Batas antara waktu kerja dan waktu istirahat kurang tegas.","Belum ada kesepakatan norma soal pesan/rapat di luar jam kerja.","Keseimbangan kerja–hidup belum ditopang pedoman batas kerja."]}
+];
+
+const PROGRAMS = [
+  {id:"P1", st:"ST1", name:"Validasi Akar Masalah", short:"Validasi Akar", ms:[1,2], color:"p1",
+   who:"8–10 pekerja lintas unit + atasan (Bln 1–2)",
+   goal:"Memastikan 5 hipotesis akar masalah benar-benar terjadi di lapangan sebelum dana besar dikeluarkan.",
+   steps:["Wawancara rahasia 8–10 informan lintas bagian & masa kerja","2–3 sesi FGD + telaah dokumen SDM (orientasi, pelatihan, lembur, cuti)","Pengesahan prioritas final & unit sasaran di akhir Bulan ke-2"],
+   out:"Laporan validasi & prioritas final (syarat lanjut ke Fase 2)."},
+  {id:"P2", st:"ST2", name:"Beban Kerja & Pemulihan Energi", short:"Beban & Energi", ms:[2,3,4,5,6,7,8,9], color:"p2",
+   who:"Pilot 3 bagian (Bln 4–6) → Semua bagian (Bln 7–9)",
+   goal:"Menaikkan Energi/Vigor (M1) & mencegah kelelahan pikiran terbawa pulang (M5) tanpa menambah acara baru.",
+   steps:["Pemetaan beban kerja & tenggat padat di setiap bagian","Kesepakatan norma batas kerja (komunikasi luar jam kerja & rapat mendadak)","Dorongan pemanfaatan cuti terjadwal & jeda pemulihan setelah masa padat"],
+   out:"Peta beban kerja + Pedoman norma batas kerja yang berlaku merata."},
+  {id:"P3", st:"ST3", name:'Program "Tahun Kedua"', short:"Tahun Kedua", ms:[3,4,5,6,7,8,9,10,11,12], color:"p3",
+   who:"Pekerja masa kerja 1–2 tahun (20 dari 24 responden)",
+   goal:"Menahan penurunan semangat setelah tahun pertama dengan arah karier & pendampingan nyata.",
+   steps:["Check-in percakapan karier bersama atasan pada bulan ke-12 masa kerja","Penyusunan rencana pengembangan individu (pelatihan & jalur karier)","Pendampingan sejawat (buddy/mentor) & pelatihan lanjutan terarah"],
+   out:"100% pekerja ≥ 12 bln punya rencana pengembangan & pasangan buddy."},
+  {id:"P4", st:"ST4", name:"Makna Kerja & Pengakuan", short:"Makna & Apresiasi", ms:[4,5,6,7,8,9,10,11,12], color:"p4",
+   who:"Seluruh pekerja & atasan langsung (disisipkan di rapat rutin)",
+   goal:"Mengangkat rasa terinspirasi (B9: 4,04 → 4,50) agar pekerjaan terasa bermakna & dihargai.",
+   steps:["Sesi kaitan tugas harian dengan mandat PSN di rapat bagian rutin","Pembekalan atasan & 3 siklus umpan balik triwulan (Bln 5, 8, 11)","Penerapan pedoman apresiasi atas kontribusi nyata secara transparan"],
+   out:"3 siklus umpan balik + pedoman apresiasi kontribusi yang adil."},
+  {id:"P5", st:"ST5", name:"Pendampingan Unit Prioritas", short:"Unit Prioritas", ms:[3,4,5,6,7,8,9], color:"p5",
+   who:"Bagian berskor terendah pasca-P1 (terjaga kerahasiaannya)",
+   goal:"Menutup kesenjangan lebar di unit kecil secara suportif tanpa melabeli atau menghukum individu.",
+   steps:["Percakapan individu tertutup oleh fasilitator netral (tanpa buka nama)","Klarifikasi peran & ekspektasi tugas di unit terdampak","Pelatihan kepemimpinan suportif (coaching) bagi atasan terkait"],
+   out:"Rencana tindak unit prioritas → responden rendah UWES turun ke 0."},
+  {id:"P6", st:"ST5", name:"Survei Berkala & Evaluasi", short:"Monev Berkala", ms:[1,2,3,6,9,12], color:"p6",
+   who:"Seluruh pekerja (diperluas melampaui 24 responden awal)",
+   goal:"Memantau tren keterlekatan secara adil & mengisi celah data beban kerja / keseimbangan hidup.",
+   steps:["Urus izin resmi UWES & protokol kerahasiaan (Bln 1–2)","Survei singkat 9 pertanyaan UWES-9 (±10 mnt) di Bulan 3 & 9","Survei lengkap UWES-17 + wawancara verifikasi di Bulan 6 & 12"],
+   out:"4 siklus survei (respons ≥ 80%) + laporan keputusan Bln 6 & 12."}
+];
+
+const ACTIVITIES = [
+  {c:"A1.1", p:"P1", nm:"Pedoman wawancara/FGD & daftar informan", own:"Tim Proyek · SDM", ms:[1]},
+  {c:"A1.2", p:"P1", nm:"Wawancara (8–10) & FGD (2–3) rahasia", own:"Tim Proyek", ms:[1,2]},
+  {c:"A1.3", p:"P1", nm:"Analisis & pengesahan prioritas final", own:"Tim Proyek · SDM", ms:[2]},
+  {c:"A2.1", p:"P2", nm:"Pemetaan beban kerja & tenggat per bagian", own:"Kepala Bagian · SDM", ms:[2,3]},
+  {c:"A2.2", p:"P2", nm:"Kesepakatan norma batas kerja & pemulihan", own:"Manajemen · K.Bag", ms:[3,4]},
+  {c:"A2.3", p:"P2", nm:"Percontohan di 3 bagian & evaluasi", own:"Kepala Bagian · SDM", ms:[4,5,6]},
+  {c:"A2.4", p:"P2", nm:"Perluasan norma ke semua bagian", own:"Kepala Bagian · SDM", ms:[7,8,9]},
+  {c:"A3.1", p:"P3", nm:"Format check-in & rencana pengembangan", own:"SDM (OD)", ms:[3,4]},
+  {c:"A3.2", p:"P3", nm:"Check-in karier pekerja 1–2 tahun", own:"Atasan · SDM", ms:[4,5,6]},
+  {c:"A3.3", p:"P3", nm:"Buddy sejawat & pelatihan lanjutan", own:"SDM · Atasan", ms:[5,6,7,8,9,10,11,12]},
+  {c:"A4.1", p:"P4", nm:"Sesi kaitan tugas dengan mandat PSN", own:"Manajemen · K.Bag", ms:[4,5,6]},
+  {c:"A4.2", p:"P4", nm:"Pembekalan atasan & umpan balik triwulan", own:"Atasan · SDM", ms:[5,8,11]},
+  {c:"A4.3", p:"P4", nm:"Penerapan mekanisme apresiasi", own:"SDM · Manajemen", ms:[6,7,8,9,10,11,12]},
+  {c:"A5.1", p:"P5", nm:"Percakapan tertutup & klarifikasi peran", own:"SDM · Fasilitator", ms:[3,4]},
+  {c:"A5.2", p:"P5", nm:"Coaching atasan & rencana tindak unit", own:"SDM · Atasan", ms:[5,6,7,8,9]},
+  {c:"A6.1", p:"P6", nm:"Instrumen, izin UWES & protokol privasi", own:"Tim Proyek · SDM", ms:[1,2]},
+  {c:"A6.2", p:"P6", nm:"Pulse survey singkat UWES-9", own:"SDM", ms:[3,9]},
+  {c:"A6.3", p:"P6", nm:"Survei lengkap UWES-17 & evaluasi", own:"Tim Proyek · SDM", ms:[6,12]},
+  {c:"AM.1", p:"PM", nm:"Kick-off & penunjukan koordinator", own:"Manajemen · SDM", ms:[1]},
+  {c:"AM.2", p:"PM", nm:"Rapat koordinasi bulanan (30–45 mnt)", own:"SDM · K.Bag", ms:[1,2,3,4,5,6,7,8,9,10,11,12]},
+  {c:"AM.3", p:"PM", nm:"Rapat pengarah triwulan & keputusan", own:"Manajemen · SDM", ms:[3,6,9,12]}
+];
+
+const BUDGET_PROG = [
+  {p:"P5", nm:"Pendampingan Unit & Coaching", t1:18500000, t2:6000000, min:false},
+  {p:"P3", nm:'Program "Tahun Kedua" & Pelatihan', t1:5000000, t2:18500000, min:false},
+  {p:"P4", nm:"Makna Kerja & Apresiasi", t1:12500000, t2:7500000, min:false},
+  {p:"P6", nm:"Survei Berkala & Evaluasi", t1:5500000, t2:5500000, min:true},
+  {p:"PM", nm:"Manajemen Program", t1:5500000, t2:1500000, min:false},
+  {p:"P2", nm:"Beban Kerja & Norma Pemulihan", t1:6000000, t2:0, min:true},
+  {p:"P1", nm:"Validasi Akar Masalah", t1:4950000, t2:0, min:true}
+];
+
+const BUDGET_ITEMS = [
+  ["B1.1","P1","Transkripsi wawancara & FGD","13 sesi",250000,3250000,1],
+  ["B1.2","P1","Konsumsi FGD (3 sesi × 8 orang)","24 org-sesi",50000,1200000,1],
+  ["B1.3","P1","ATK & perangkat perekam suara","1 paket",500000,500000,1],
+  ["B2.1","P2","Konsumsi lokakarya norma kerja","30 orang",75000,2250000,1],
+  ["B2.2","P2","Desain & cetak poster/infografik norma kerja","1 paket",1500000,1500000,1],
+  ["B2.3","P2","Konsumsi evaluasi percontohan (3 bagian × 15 org)","45 orang",50000,2250000,1],
+  ["B3.1","P3","Pembekalan pendamping sejawat (½ hari): narasumber","1 sesi",3000000,3000000,1],
+  ["B3.2","P3","Pembekalan pendamping sejawat: konsumsi","20 orang",75000,1500000,1],
+  ["B3.3","P3","Desain & cetak format check-in & pengembangan","1 paket",500000,500000,1],
+  ["B3.4","P3","Pelatihan lanjutan: narasumber eksternal (2 kelas)","2 kelas",6000000,12000000,2],
+  ["B3.5","P3","Pelatihan lanjutan: konsumsi sehari penuh","30 orang",100000,3000000,2],
+  ["B3.6","P3","Pelatihan lanjutan: modul & materi","30 orang",50000,1500000,2],
+  ["B3.7","P3","Sertifikat & cinderamata pendamping sejawat","20 orang",100000,2000000,2],
+  ["B4.1","P4","Materi sesi kaitan tugas (video pendek/infografik)","1 paket",3000000,3000000,1],
+  ["B4.2","P4","Pembekalan atasan memberi umpan balik (1 hari)","1 hari",7000000,7000000,1],
+  ["B4.3","P4","Pembekalan atasan: konsumsi sehari penuh","25 orang",100000,2500000,1],
+  ["B4.4","P4","Apresiasi atas kontribusi nyata (piagam/voucher)","3 periode",2500000,7500000,2],
+  ["B5.1","P5","Fasilitator/konselor netral percakapan individu","12 sesi",750000,9000000,1],
+  ["B5.2","P5","Pelatihan coaching atasan: narasumber eksternal","1 hari",8000000,8000000,1],
+  ["B5.3","P5","Pelatihan coaching atasan: konsumsi sehari penuh","15 orang",100000,1500000,1],
+  ["B5.4","P5","Sesi lanjutan coaching kelompok","2 sesi",3000000,6000000,2],
+  ["B6.1","P6","Pengolahan & analisis data survei Bln 3 & 6","2 kali",1500000,3000000,1],
+  ["B6.2","P6","Insentif ringan respons survei Bln 3 & 6","2 kali",1000000,2000000,1],
+  ["B6.3","P6","Penyusunan & penjilidan laporan Bln 3 & 6","2 laporan",250000,500000,1],
+  ["B6.4","P6","Pengolahan & analisis data survei Bln 9 & 12","2 kali",1500000,3000000,2],
+  ["B6.5","P6","Insentif ringan respons survei Bln 9 & 12","2 kali",1000000,2000000,2],
+  ["B6.6","P6","Penyusunan & penjilidan laporan Bln 9 & 12","2 laporan",250000,500000,2],
+  ["BM.1","PM","Konsumsi sosialisasi awal (kick-off)","50 orang",50000,2500000,1],
+  ["BM.2","PM","Desain materi komunikasi program","1 paket",1500000,1500000,1],
+  ["BM.3","PM","Konsumsi rapat pengarah Bln 3 & 6","20 org-rapat",75000,1500000,1],
+  ["BM.4","PM","Konsumsi rapat pengarah Bln 9 & 12","20 org-rapat",75000,1500000,2]
+];
+
+const ROLES = [
+  {k:"Manajemen", role:"Sponsor", task:"Menyetujui dana, memimpin rapat pengarah & keputusan Bln 6.", lim:"Tidak melihat data individu."},
+  {k:"Fungsi SDM", role:"Koordinator", task:"Mengelola 18 kegiatan, jadwal, survei, risiko, & laporan.", lim:"Unit < 5 orang wajib digabung."},
+  {k:"Kepala Bagian", role:"Pelaksana Unit", task:"Petakan beban kerja, terapkan norma batas kerja & sesi PSN.", lim:"Tidak meminta identitas individu."},
+  {k:"Atasan Langsung", role:"Pelaksana Tim", task:"Jalankan check-in Tahun Kedua, umpan balik & coaching.", lim:"Bukan penilaian hukuman kinerja."},
+  {k:"Tim Proyek", role:"Analis Awal", task:"Jalankan P1, siapkan instrumen & serah terima ke SDM.", lim:"Pendampingan awal (opsional)."},
+  {k:"Fasilitator Netral", role:"Pihak Ketiga", task:"Percakapan tertutup unit prioritas (P5) secara anonim.", lim:"Dilarang membocorkan nama."},
+  {k:"Pekerja", role:"Peserta", task:"Mengisi survei, FGD, check-in, & jadi buddy bila ditunjuk.", lim:"Partisipasi bersifat sukarela."}
+];
+
+const RACI_DATA = [
+  ["A1.1","P1","Pedoman wawancara & informan","I","A","C","","R","",""],
+  ["A1.2","P1","Wawancara & FGD","I","A","C","C","R","","C"],
+  ["A1.3","P1","Analisis & sahkan prioritas","I","A","I","","R","",""],
+  ["A2.1","P2","Peta beban kerja per bagian","I","A","R","C","","","C"],
+  ["A2.2","P2","Kesepakatan norma batas kerja","A","C","R","C","","","C"],
+  ["A2.3","P2","Percontohan 3 bagian","I","A","R","R","C","","C"],
+  ["A2.4","P2","Perluasan norma ke semua unit","I","A","R","C","","","I"],
+  ["A3.1","P3","Format check-in & pengembangan","I","A/R","C","C","C","",""],
+  ["A3.2","P3","Check-in pekerja 1–2 tahun","I","A","I","R","","","C"],
+  ["A3.3","P3","Buddy sejawat & pelatihan","I","A/R","I","R","","","R"],
+  ["A4.1","P4","Sesi kaitan tugas & tujuan PSN","A","C","R","C","","","I"],
+  ["A4.2","P4","Pembekalan & umpan balik","I","A","C","R","","","C"],
+  ["A4.3","P4","Mekanisme apresiasi","A","R","C","C","","","C"],
+  ["A5.1","P5","Percakapan tertutup & peran","I","A","I","","","R","C"],
+  ["A5.2","P5","Coaching atasan & tindak unit","I","A/R","C","R","","C","I"],
+  ["A6.1","P6","Instrumen, izin UWES & privasi","I","A","","","R","","I"],
+  ["A6.2","P6","Pulse survey UWES-9","I","A/R","I","I","C","","C"],
+  ["A6.3","P6","Survei UWES-17 & evaluasi","I","A","I","I","R","","C"],
+  ["AM.1","PM","Kick-off & koordinator","A","R","I","I","C","","I"],
+  ["AM.2","PM","Rapat koordinasi bulanan","I","A/R","R","C","C","",""],
+  ["AM.3","PM","Rapat pengarah triwulan","A","R","C","","C","",""]
+];
+
+const RISKS = [
+  {c:"R1", nm:"Program menambah beban pekerja", k:4, d:4, lvl:"Tinggi", own:"SDM", mit:"Sisipkan di rapat rutin, batasi waktu ~4–5 jam/th, jalankan P2 lebih dulu."},
+  {c:"R2", nm:"Identitas pekerja terbaca di unit kecil (2–3 org)", k:3, d:5, lvl:"Tinggi", own:"SDM · Tim", mit:"Gabungkan laporan unit <5 orang, pakai fasilitator netral, patuh UU No. 27/2022 PDP, bukan alat nilai kinerja."},
+  {c:"R3", nm:"Dukungan atasan & manajemen melemah", k:3, d:5, lvl:"Tinggi", own:"Manajemen", mit:"Manajemen jadi sponsor aktif, bekali atasan lewat coaching, pantau progres check-in tiap triwulan."},
+  {c:"R4", nm:"Hipotesis akar masalah ternyata meleset", k:4, d:3, lvl:"Sedang", own:"SDM", mit:"Jalankan validasi P1 di Bln 1–2; desain modular agar fokus mudah diubah di Bln 2 & 6."},
+  {c:"R5", nm:"Kenaikan tipis sulit dibedakan dari acak (N=24)", k:4, d:3, lvl:"Sedang", own:"Tim · SDM", mit:"Baca lintas 9 indikator + wawancara; perluas jumlah responden di survei ulang."},
+  {c:"R6", nm:"Anggaran dipangkas atau belum disetujui", k:3, d:4, lvl:"Sedang", own:"Manajemen", mit:"Cairkan 2 tahap; utamakan narasumber internal; tersedia Paket Hemat P1+P2+P6."},
+  {c:"R7", nm:"Check-in & apresiasi sekadar formalitas", k:3, d:4, lvl:"Sedang", own:"SDM · Atasan", mit:"Panduan jelas, kriteria apresiasi transparan, cek mutu catatan & tanya persepsi di pulse survey."},
+  {c:"R8", nm:"Peran tim proyek berhenti sebelum selesai", k:4, d:3, lvl:"Sedang", own:"Tim · SDM", mit:"Serah terima templat & panduan sejak Bln 1–2 agar SDM bisa melanjutkan mandiri."},
+  {c:"R9", nm:"Partisipasi survei di bawah 80%", k:3, d:3, lvl:"Sedang", own:"SDM", mit:"Pulse survey ≤10 menit, hindari puncak Ramadan/Desember, bagikan balik hasil ke pekerja."},
+  {c:"R10", nm:"Rotasi atasan mengganggu kesinambungan", k:3, d:3, lvl:"Sedang", own:"SDM", mit:"Dokumentasikan pedoman, siapkan buddy cadangan, bekali atasan pengganti dalam 1 bulan."},
+  {c:"R11", nm:"Izin resmi UWES belum diperoleh", k:3, d:3, lvl:"Sedang", own:"SDM", mit:"Ajukan izin tertulis sejak Bln 1 (A6.1) atau siapkan instrumen alternatif berizin."},
+  {c:"R12", nm:"Pola jawaban seragam terulang", k:3, d:3, lvl:"Sedang", own:"Tim", mit:"Jamin anonimitas, beri petunjuk pengisian jelas, cek silang dengan wawancara."}
+];
+
+const TARGETS = [
+  {c:"S1", nm:"Rata-rata skor total UWES-17", b:"4,26", m6:"4,45", m12:"4,67", hero:true},
+  {c:"S2", nm:"Rata-rata dimensi Energi (Vigor)", b:"4,17", m6:"4,40", m12:"4,67", hero:true},
+  {c:"S3", nm:"Jawaban Energi rendah (≤ 3)", b:"28,5%", m6:"≤ 20%", m12:"≤ 15%", hero:true},
+  {c:"S4", nm:"Skor pekerja masa kerja 1–2 th", b:"4,13", m6:"4,40", m12:"4,67", hero:false},
+  {c:"S5", nm:"Skor butir B9 (rasa terinspirasi)", b:"4,04", m6:"4,30", m12:"4,50", hero:false},
+  {c:"S6", nm:"Responden di bawah patokan 4,67", b:"70,8%", m6:"≤ 58,3%", m12:"≤ 41,7%", hero:false},
+  {c:"S7", nm:"Responden kategori rendah UWES", b:"2 org", m6:"≤ 1 org", m12:"0 org", hero:true},
+  {c:"S8", nm:"Pekerja ≥ 12 bln punya rencana karier", b:"Belum ada", m6:"≥ 50%", m12:"100%", hero:false},
+  {c:"S9", nm:"Survei berkala (respons ≥ 80%)", b:"Belum ada", m6:"2 siklus", m12:"4 siklus", hero:false}
+];
+
+const GLOSSARY = [
+  ["Keterlekatan (Work Engagement)","Bukan sekadar puas atau hadir, melainkan gabungan Energi (Vigor), Makna & Bangga (Dedication), dan Fokus Larut (Absorption)."],
+  ["Skor 1–6 (Bernada Positif)","Semua 17 butir bernada positif: makin besar angka (1–6), makin kuat keterlekatan yang dirasakan."],
+  ["Standar UWES vs Internal","Standar UWES memakai patokan mutlak (tinggi ≥ 4,67). Internal Kelompok (Mean ± SD) hanya membandingkan sesama 24 responden."],
+  ["Butir B17 Bermata Dua","\"Sulit melepas pikiran dari kerja\" bisa berarti sangat menikmati, atau beban pikiran terbawa sampai rumah."],
+  ["Hipotesis Awal","UWES-17 memotret kondisi, bukan penyebab. Akar masalah wajib dicek lewat wawancara & FGD (P1) sebelum eksekusi penuh."],
+  ["Penunjuk Arah Bulan ke-6","Karena N = 24 (galat baku ~0,16), kenaikan kecil Bln 6 hanya jadi arah awal; evaluasi utama dilihat di Bln 12 + wawancara."],
+  ["Jawaban Seragam (Response Set)","4 responden (R06, R12, R17, R22) memberi skor identik di semua butir; tetap dihitung namun dibaca hati-hati."],
+  ["Ambang Kerahasiaan (< 5 Orang)","Unit kecil (< 5 orang) digabung saat pelaporan agar identitas aman (selaras UU No. 27/2022 PDP)."]
+];
+
+/* =========================================================================
+   STATE & META
+   ========================================================================= */
+const st = {
+  s1Org:"mandat", s1Flow:0,
+  s2Mode:"ten",
+  s3Cat:"uwes",
+  s4View:"key", s4Sel:8,
+  s5Tab:"seg", s5Resp:17,
+  s6Mode:"fish", s6Bone:"tuntutan", s6Why:0,
+  s7Usg:0,
+  s8Prog:"P1",
+  s9Mode:"prog", s9Phase:"ALL",
+  s10Mode:"full",
+  s11Tab:"top3", s11Raci:"ALL",
+  s12Tab:"main", s12Stat:0,
+  appTab:"raw", appStage:"ALL"
+};
+
+const SLIDES_META = [
+  {n:"00", short:"Sampul", cat:"Sampul Presentasi", bab:"Kelompok 4"},
+  {n:"01", short:"Konteks & Alur", cat:"Konteks Perusahaan & Alur Pikir", bab:"Bab I & II"},
+  {n:"02", short:"Responden & UWES", cat:"Responden & 3 Dimensi UWES-17", bab:"Bab II & 3.1"},
+  {n:"03", short:"Gambaran Umum", cat:"Posisi Keterlekatan Saat Ini", bab:"Bab 3.2–3.3"},
+  {n:"04", short:"Kuat vs Lemah", cat:"Sorotan Butir Kuat & Titik Rawan", bab:"Bab 3.3 & 3.5"},
+  {n:"05", short:"Siapa Tertinggal", cat:"Perbandingan Segmen & Faktor", bab:"Bab 2.5 & 3.4"},
+  {n:"06", short:"Akar Masalah", cat:"Fishbone & Penelusuran 5 Why", bab:"Bab 3.5–3.6"},
+  {n:"07", short:"Prioritas & Strategi", cat:"Prioritas USG & 5 Strategi", bab:"Bab 3.7 & 4.2"},
+  {n:"08", short:"6 Program", cat:"Rancangan 6 Program (P1–P6)", bab:"Bab 4.1–4.4"},
+  {n:"09", short:"Peta Jalan 12 Bln", cat:"Timeline 3 Fase & Gerbang Bln 6", bab:"Bab 4.5"},
+  {n:"10", short:"Anggaran & Waktu", cat:"Estimasi Biaya & Beban Waktu", bab:"Bab 4.6"},
+  {n:"11", short:"Risiko & RACI", cat:"Risiko Utama & Tata Kelola", bab:"Bab 4.7–4.8"},
+  {n:"12", short:"Target & Monev", cat:"Target Keberhasilan & Evaluasi", bab:"Bab V"},
+  {n:"13", short:"Kesimpulan & Saran", cat:"Kesimpulan & 6 Rekomendasi", bab:"Bab VI"}
+];
+
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const tip = t => `data-tip="${esc(t)}"`;
+const cu = (v,d=2) => `<span class="cu" data-v="${v}" data-d="${d}">${fmt(v,d)}</span>`;
+
+/* =========================================================================
+   SLIDE RENDERERS (HIGH-FOCUS, LARGE TYPE, CLEAN WHITESPACE)
+   ========================================================================= */
+function renderCover(){
+  const scoreColor = v => v===1?"#D9381E":v===2?"#E2826B":v===3?"#C9A55A":v===4?"#DDD9CE":v===5?"#6F8D7D":"#141413";
+  let cells = "";
+  RESP.forEach((r,ri)=>{
+    r.a.forEach((v,j)=>{
+      cells += `<i class="an-c" style="--i:${ri + Math.floor(j/3)};background:${scoreColor(v)}" ${tip(`${r.id} (${r.bag}) · ${ITEMS[j].c} ${ITEMS[j].s}: skor ${v}/6`)}></i>`;
+    });
+  });
+  return `
+  <section class="slide cover in" id="s0" data-i="0">
+    <div class="wrap">
+      <div class="cover-grid">
+        <div class="cover-left">
+          <div>
+            <span class="cover-eyebrow rv">Perilaku & Keterlekatan Pekerja · 2026</span>
+            <h1 class="rv" style="--i:1">Rencana Keterlekatan <em>Pekerja</em> PT Sawit Nusantara</h1>
+            <p class="cover-meta rv" style="--i:2">Potret keterlekatan 24 pekerja berbasis <b>UWES-17</b> (Des 2026) dan rancangan 6 program selama 12 bulan.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px" class="rv" style="--i:3">
+              <button class="btn" data-a="go" data-i="1">Mulai Presentasi →</button>
+              <button class="btn outline" data-a="openApp">Lampiran Q&A</button>
+            </div>
+          </div>
+          <div class="cover-team rv" style="--i:4">
+            <b>Kelompok 4 · D-IV Relasi Industri · Politeknik Ketenagakerjaan</b><br>
+            Eunike · Kalvin · Mutiara · Sausan · Vathu · Widi<br>
+            <span class="muted">Dosen Pengampu: Henry Anggoro Djohan, S.Kom., M.M.</span>
+          </div>
+        </div>
+        <div class="cover-right">
+          <div class="tapestry-wrap rv" style="--i:2">
+            <div style="display:flex;justify-content:space-between;align-items:baseline">
+              <span class="klabel" style="margin:0">PETA 408 JAWABAN SURVEI (24 × 17)</span>
+              <span class="mono muted" style="font-size:11.5px">Arahkan kursor</span>
+            </div>
+            <div class="tapestry">${cells}</div>
+            <div class="tap-lgd">
+              <span><b style="background:#D9381E"></b>1–2 (22)</span>
+              <span><b style="background:#C9A55A"></b>3 (59)</span>
+              <span><b style="background:#DDD9CE"></b>4 (158)</span>
+              <span><b style="background:#6F8D7D"></b>5 (128)</span>
+              <span><b style="background:#141413"></b>6 (41)</span>
+            </div>
+          </div>
+          <div class="cover-kpis rv" style="--i:3">
+            <div><span class="knum acc">${cu(ITEM_MEAN_ALL,2)}</span><small>Skor rata-rata / 6<br>(Target 4,67)</small></div>
+            <div><span class="knum">${cu(24,0)}</span><small>Responden<br>dari 17 bagian</small></div>
+            <div><span class="knum">${cu(6,0)}</span><small>Program terarah<br>dalam 12 bulan</small></div>
+            <div><span class="knum">106,6<span style="font-size:.55em">jt</span></span><small>Estimasi dana<br>(2 tahap)</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function slideShell(i, alt, title, lead, bodyHTML, gistTxt){
+  const m = SLIDES_META[i];
+  return `
+  <section class="slide ${alt?"alt":""}" id="s${i}" data-i="${i}">
+    <div class="wrap">
+      <header class="sh rv">
+        <span class="sh-no">${m.n}</span>
+        <span class="sh-cat">${m.cat}</span>
+        <span class="sh-bab">${m.bab}</span>
+      </header>
+      <h2 class="rv" style="--i:1">${title}</h2>
+      <p class="lead rv" style="--i:2">${lead}</p>
+      <div id="b${i}" class="rv" style="--i:3">${bodyHTML}</div>
+      ${gistTxt?`<aside class="gist rv" style="--i:4"><b>Inti Slide</b><p>${gistTxt}</p></aside>`:""}
+    </div>
+  </section>`;
+}
+
+const B = {};
+
+/* SLIDE 01 — KONTEKS & ALUR PIKIR */
+B[1] = ()=>{
+  const flows = [
+    ["01","Input Survei","24 pekerja · UWES-17 (skala 1–6) · α = 0,948","Kuesioner daring (7 & 9 Des 2026) menghasilkan 408 jawaban lengkap, diperkaya literatur Frankelistya et al. (2026) & profil perusahaan."],
+    ["02","Analisis Data","Skor, kesenjangan, Fishbone, 5 Why, USG","Membandingkan capaian dengan patokan tinggi 4,67 lalu mengurutkan 5 masalah utama berdasarkan urgensi dan dampaknya."],
+    ["03","Rancangan 12 Bln","5 Strategi · 6 Program · Rp 106,6 jt","Program bertahap (Validasi → Pilot → Perluasan) yang hemat biaya, ringan waktu, dan menjaga kerahasiaan data."],
+    ["04","Evaluasi Berkala","UWES-9 (Bln 3, 9) · UWES-17 (Bln 6, 12)","Mengukur kemajuan menuju target 4,67 dengan Gerbang Keputusan di Bulan ke-6 sebelum perluasan penuh."]
+  ];
+  const sel = flows[st.s1Flow];
+  return `
+  <div class="g2eq">
+    <div class="cell">
+      <div class="toolbar">
+        <span class="klabel" style="margin:0">OBJEK KAJIAN</span>
+        <div class="tabs">
+          <button data-a="s1Org" data-v="mandat" aria-pressed="${st.s1Org==="mandat"}">Profil & Mandat</button>
+          <button data-a="s1Org" data-v="visi" aria-pressed="${st.s1Org==="visi"}">Visi & Misi</button>
+        </div>
+      </div>
+      ${st.s1Org==="mandat" ? `
+        <div class="swap-in">
+          <h3 class="kserif" style="font-size:34px;margin-bottom:14px">PT Sawit Nusantara (Persero)</h3>
+          <ul class="big-list">
+            <li><span class="bno">01</span><div><b>BUMN Baru Bertransformasi</b><div class="t-sm muted">Transformasi dari PT Indra Karya (Persero) awal 2025 di bawah ekosistem Danantara.</div></div></li>
+            <li><span class="bno">02</span><div><b>Mandat Proyek Strategis Nasional</b><div class="t-sm muted">Perkebunan sawit berkelanjutan, bioenergi (EBT), dan jasa konsultansi rekayasa.</div></div></li>
+            <li><span class="bno">03</span><div><b>Batasan Proyek</b><div class="t-sm muted">Berfokus pada pengukuran & rekomendasi program (pelaksanaan bersifat pilihan perusahaan).</div></div></li>
+          </ul>
+        </div>
+      ` : `
+        <div class="swap-in">
+          <span class="tag red" style="margin-bottom:10px">Visi Perusahaan</span>
+          <p class="kserif" style="font-size:28px;line-height:1.18;margin-bottom:18px">“Kontributor utama energi baru & terbarukan untuk swasembada energi nasional.”</p>
+          <span class="klabel">4 Pilar Misi</span>
+          <ul class="big-list">
+            <li><span class="bno">01</span><div>Tata kelola profesional (<b>GCG</b>) & transparansi.</div></li>
+            <li><span class="bno">02</span><div>SDM berkarakter, patriotik, berintegritas & loyal.</div></li>
+            <li><span class="bno">03</span><div>Perkebunan berkelanjutan (<b>GAP</b>) & efisien.</div></li>
+            <li><span class="bno">04</span><div>Riset, hilirisasi produk turunan & nilai tambah nasional.</div></li>
+          </ul>
+        </div>
+      `}
+    </div>
+    <div class="cell tint" style="padding:0;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="padding:20px 24px 10px"><span class="klabel" style="margin:0">KERANGKA KONSEPTUAL (KLIK TAHAP)</span></div>
+      <div>
+        ${flows.map((f,i)=>`
+          <button class="step-btn" data-a="s1Flow" data-i="${i}" aria-pressed="${st.s1Flow===i}">
+            <span class="bno mono" style="font-weight:600">${f[0]}</span>
+            <div><strong style="font-size:17px;display:block">${f[1]}</strong><span class="t-sm muted">${f[2]}</span></div>
+            <span class="mono" style="font-size:14px">→</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="cell med swap-in" style="border-top:1px solid var(--rule-strong);background:var(--surface)">
+        <span class="klabel acc">Detail Tahap ${sel[0]} · ${sel[1]}</span>
+        <p class="t-sm">${sel[3]}</p>
+      </div>
+    </div>
+  </div>`;
+};
+
+/* SLIDE 02 — RESPONDEN & 3 DIMENSI UWES-17 */
+B[2] = ()=>{
+  const rows = st.s2Mode==="ten"
+    ? [{nm:"Masa kerja 1–2 tahun", n:20, cls:"acc"}, {nm:"Masa kerja < 1 tahun", n:4, cls:"pine"}]
+    : GROUPS_ORDER.map(g=>({nm:g, n:RESP.filter(r=>r.grp===g).length, cls:g.startsWith("SDM")?"acc":"ink"})).sort((a,b)=>b.n-a.n);
+
+  return `
+  <div class="g2eq">
+    <div class="cell">
+      <div class="toolbar">
+        <span class="klabel" style="margin:0">PROFIL 24 RESPONDEN</span>
+        <div class="tabs">
+          <button data-a="s2Mode" data-v="ten" aria-pressed="${st.s2Mode==="ten"}">Masa Kerja</button>
+          <button data-a="s2Mode" data-v="grp" aria-pressed="${st.s2Mode==="grp"}">Bagian Kerja</button>
+        </div>
+      </div>
+      <div class="swap-in">
+        ${rows.map((r,i)=>`
+          <div class="hbar-big">
+            <div class="hbar-head">
+              <strong style="font-size:16px">${r.nm}</strong>
+              <span class="mono" style="font-size:16px;font-weight:600">${r.n} org <span class="muted" style="font-weight:400">(${pct(r.n,24)})</span></span>
+            </div>
+            <div class="hbar-track"><span class="hbar-fill ${r.cls} an-x" style="--i:${i};width:${(r.n/24)*100}%"></span></div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="rule-t">
+        <span class="tag ochre" style="margin-bottom:6px">Catatan Cakupan Sampel</span>
+        <p class="t-sm muted"><b>100% responden bekerja &lt; 2 tahun</b> dan <b>58,3% dari SDM & HI</b> — hasil mencerminkan 24 peserta survei, belum seluruh perusahaan.</p>
+      </div>
+    </div>
+
+    <div class="cell tint">
+      <span class="klabel">INSTRUMEN UWES-17 · 3 DIMENSI (SKALA 1–6)</span>
+      <p class="t-sm muted" style="margin-bottom:14px"><b>Terlekat ≠ sekadar puas.</b> Semua 17 butir bernada positif (makin tinggi skor, makin kuat keterlekatan · reliabilitas <b>α = 0,948</b>).</p>
+      <div class="box">
+        ${DIM_STATS.map((d,i)=>`
+          <button class="step-btn" data-a="openDim" data-i="${i}" style="border-bottom:${i<2?"1px solid var(--rule)":"0"}">
+            <span class="knum ${i===0?"acc":""}" style="font-size:26px">${fmt(d.mPer)}</span>
+            <div>
+              <strong style="font-size:16.5px;display:block">${d.name} <span class="mono muted" style="font-size:13px;font-weight:400">(${d.en})</span></strong>
+              <span class="t-sm muted">${d.desc}</span>
+            </div>
+            <span class="tag">${d.idx.length} butir →</span>
+          </button>
+        `).join("")}
+      </div>
+      <p class="t-sm muted" style="margin-top:12px">Klik salah satu dimensi di atas jika ingin menampilkan daftar pertanyaan B1–B17 saat presentasi.</p>
+    </div>
+  </div>`;
+};
+
+/* SLIDE 03 — GAMBARAN UMUM & 3 DIMENSI */
+B[3] = ()=>{
+  const uwes = [
+    {nm:"Tinggi (≥ 4,67)", n:7, col:"var(--pine)", note:"29,2% — sudah mencapai patokan tinggi"},
+    {nm:"Menengah (3,07–4,66)", n:15, col:"var(--ink)", note:"62,5% — mayoritas pekerja berada di sini"},
+    {nm:"Rendah (≤ 3,06)", n:2, col:"var(--accent)", note:"8,3% — R17 & R18 (perlu perhatian khusus)"}
+  ];
+  const rel = [
+    {nm:"Tinggi & Sangat Tinggi", n:8, col:"var(--pine)", note:"33,3% — R19 & R20 tertinggi"},
+    {nm:"Sedang (Tengah Kelompok)", n:11, col:"var(--ink)", note:"45,8% — sebaran utama"},
+    {nm:"Rendah & Sangat Rendah", n:5, col:"var(--accent)", note:"20,8% — R05, R11, R17, R18, R23"}
+  ];
+  const cats = st.s3Cat==="uwes" ? uwes : rel;
+  const xPos = v => ((v-1)/5)*100;
+
+  return `
+  <div class="g2">
+    <div class="cell">
+      <span class="klabel">SKOR RATA-RATA KESELURUHAN (SKALA 1–6)</span>
+      <div style="display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:4px 0">
+        <span class="knum" style="font-size:clamp(54px,6vw,74px)">${cu(ITEM_MEAN_ALL,2)}</span>
+        <div>
+          <span class="tag red">Tertinggal 0,41 dari target 4,67</span>
+          <p class="t-sm muted" style="margin-top:6px"><b>70,8% responden</b> (17 dari 24) belum mencapai patokan tinggi.</p>
+        </div>
+      </div>
+
+      <div class="scale-ruler">
+        <div class="sr-track">
+          <div class="sr-fill an-x" style="width:${xPos(ITEM_MEAN_ALL)}%"></div>
+          <div class="sr-mark muted" style="left:${xPos(3.5)}%">Tengah 3,50</div>
+          <div class="sr-mark bot" style="left:${xPos(ITEM_MEAN_ALL)}%;color:var(--ink)">Aktual 4,26</div>
+          <div class="sr-mark acc" style="left:${xPos(TARGET)}%">Target 4,67</div>
+        </div>
+        <div class="sr-ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+      </div>
+
+      <span class="klabel">PERBANDINGAN 3 DIMENSI (PROPORSI JAWABAN RENDAH ≤ 3)</span>
+      ${DIM_STATS.map((d,i)=>`
+        <div class="hbar-big" style="padding:9px 0">
+          <div class="hbar-head">
+            <strong style="font-size:15.5px">${d.name}</strong>
+            <span class="mono" style="font-size:15px"><b>${fmt(d.mPer)}</b> · <span class="${i===0?"acc":"muted"}">${fmt(d.loPct,1)}% rendah</span></span>
+          </div>
+          <div class="hbar-track">
+            <span class="hbar-fill ${i===0?"acc":"ink"} an-x" style="--i:${i};width:${(d.mPer/6)*100}%"></span>
+            <span class="hbar-cut" style="left:${(TARGET/6)*100}%" ${tip("Target 4,67")}></span>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="cell tint">
+      <div class="toolbar">
+        <span class="klabel" style="margin:0">SEBARAN 24 RESPONDEN</span>
+        <div class="tabs">
+          <button data-a="s3Cat" data-v="uwes" aria-pressed="${st.s3Cat==="uwes"}">Standar UWES</button>
+          <button data-a="s3Cat" data-v="rel" aria-pressed="${st.s3Cat==="rel"}">Internal Kelompok</button>
+        </div>
+      </div>
+      <div class="swap-in">
+        ${cats.map((c,i)=>`
+          <div class="hbar-big">
+            <div class="hbar-head">
+              <strong style="font-size:16px">${c.nm}</strong>
+              <span class="knum" style="font-size:22px;color:${c.col}">${c.n} org</span>
+            </div>
+            <div class="hbar-track"><span class="hbar-fill an-x" style="--i:${i};width:${(c.n/24)*100}%;background:${c.col}"></span></div>
+            <p class="t-sm muted" style="margin-top:5px">${c.note}</p>
+          </div>
+        `).join("")}
+      </div>
+      <p class="t-sm muted rule-t"><b>Transparansi:</b> 4 responden (<code>R06, R12, R17, R22</code>) memberi angka sama di semua butir; tetap dihitung namun dibaca hati-hati.</p>
+    </div>
+  </div>`;
+};
+
+/* SLIDE 04 — SOROTAN BUTIR KUAT VS TITIK RAWAN */
+B[4] = ()=>{
+  const keyIdx = [10,13,9, 8,2,3,16]; // 3 terkuat (B11,B14,B10) + 4 terlemah/sorotan (B9,B3,B4,B17)
+  const list = st.s4View==="key" ? keyIdx.map(j=>ITEM_STATS[j]) : ITEM_STATS.slice().sort((a,b)=>b.gap-a.gap);
+  const sel = ITEM_STATS[st.s4Sel];
+  const dimObj = DIMS.find(d=>d.k===sel.d);
+  const maxC = Math.max(...sel.counts.slice(1));
+  const xPct = v => Math.max(0, Math.min(100, ((v-3.5)/1.5)*100));
+
+  return `
+  <div class="toolbar">
+    <div class="tabs">
+      <button data-a="s4View" data-v="key" aria-pressed="${st.s4View==="key"}">Sorotan Utama (3 Kuat vs 4 Rawan)</button>
+      <button data-a="s4View" data-v="all" aria-pressed="${st.s4View==="all"}">Semua 17 Butir (Urut Gap Terbesar)</button>
+    </div>
+    <span class="mono acc" style="font-size:13px">Garis merah = target 4,67 · Klik baris untuk detail</span>
+  </div>
+  <div class="g2">
+    <div class="cell med">
+      ${list.map((it,idx)=>{
+        const isHi = it.gap<=0.25, isLo = it.gap>=0.50;
+        const divider = st.s4View==="key" && idx===3
+          ? `<div style="padding:10px 10px 4px;border-top:1.5px solid var(--ink);margin-top:6px"><span class="klabel acc" style="margin:0">4 Titik Rawan Utama</span></div>`
+          : (st.s4View==="key" && idx===0 ? `<div style="padding:0 10px 4px"><span class="klabel pine" style="margin:0">3 Modal Terkuat</span></div>` : "");
+        return `${divider}
+        <button class="ic-row ${st.s4View==="all"?"compact":""}" data-a="s4Sel" data-j="${it.j}" aria-pressed="${st.s4Sel===it.j}">
+          <span class="mono" style="font-weight:600;color:${isLo?"var(--accent)":isHi?"var(--pine)":"var(--ink)"}">${it.c}</span>
+          <span style="font-weight:500">${it.s}</span>
+          <div class="ic-track">
+            <span class="ic-fill ${isLo?"lo":isHi?"hi":""} an-x" style="--i:${idx};width:${xPct(it.m)}%"></span>
+            <span class="ic-target" style="left:${xPct(TARGET)}%"></span>
+          </div>
+          <span class="mono" style="text-align:right"><b>${fmt(it.m)}</b> <span class="muted" style="font-size:12px">−${fmt(it.gap)}</span></span>
+        </button>`;
+      }).join("")}
+    </div>
+
+    <div class="cell tint swap-in">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span class="tag ${sel.gap>=0.50?"red":sel.gap<=0.25?"pine":""}">${sel.c} · ${dimObj.name}</span>
+        <span class="knum ${sel.gap>=0.50?"acc":sel.gap<=0.25?"pine":""}" style="font-size:34px">${fmt(sel.m)}</span>
+      </div>
+      <p class="kserif" style="font-size:28px;line-height:1.18;margin-bottom:18px">“${sel.q}”</p>
+      <span class="klabel">Sebaran Jawaban 24 Responden</span>
+      <div class="dist6">
+        ${[1,2,3,4,5,6].map(sc=>{
+          const cnt = sel.counts[sc];
+          const h = maxC ? (cnt/maxC)*88 : 0;
+          const bCls = sc<=3?"low":sc>=5?"hi":"";
+          return `<div><div class="col-box"><span class="cnt">${cnt}</span><div class="bar ${bCls} an-y" style="--i:${sc};height:${Math.max(h,3)}px"></div></div><span class="sc">Skor ${sc}</span></div>`;
+        }).join("")}
+      </div>
+      <div class="box cell med" style="margin-top:16px;border-left:3.5px solid ${sel.gap>=0.50?"var(--accent)":"var(--ink)"}">
+        <span class="klabel">Makna Temuan</span>
+        <p class="t-md">${ITEM_NOTES[sel.c]}</p>
+      </div>
+    </div>
+  </div>`;
+};
+
+/* SLIDE 05 — SIAPA YANG TERTINGGAL & FAKTOR PENDORONG/PENGHAMBAT */
+B[5] = ()=>{
+  let body = "";
+  if(st.s5Tab==="seg"){
+    const lt1 = segStats(r=>r.ten==="< 1 tahun");
+    const y12 = segStats(r=>r.ten==="1–2 tahun");
+    const grps = GROUPS_ORDER.map(g=>({nm:g, ...segStats(r=>r.grp===g)}));
+    body = `
+    <div class="g2eq swap-in">
+      <div class="cell">
+        <span class="klabel">PERBANDINGAN MASA KERJA</span>
+        <div class="g2eq" style="margin:12px 0 18px">
+          <div class="cell med">
+            <span class="tag pine">&lt; 1 Tahun (n = 4)</span>
+            <span class="knum pine" style="font-size:50px;display:block;margin:10px 0 4px">${fmt(lt1.M)}</span>
+            <span class="t-sm muted">Melampaui patokan (+0,21)</span>
+          </div>
+          <div class="cell med tint">
+            <span class="tag red">1–2 Tahun (n = 20)</span>
+            <span class="knum acc" style="font-size:50px;display:block;margin:10px 0 4px">${fmt(y12.M)}</span>
+            <span class="t-sm muted">Tertinggal 0,54 · Vigor 4,02</span>
+          </div>
+        </div>
+        <div class="box cell med" style="border-left:3.5px solid var(--accent)">
+          <p class="t-md"><b>Temuan kunci:</b> Seluruh <b>5 responden berkategori rendah/sangat rendah</b> berasal dari kelompok masa kerja <b>1–2 tahun</b> — indikasi semangat awal mulai memudar.</p>
+        </div>
+      </div>
+
+      <div class="cell tint">
+        <span class="klabel">PERBANDINGAN 5 KELOMPOK BAGIAN KERJA</span>
+        ${grps.map((g,i)=>`
+          <div class="hbar-big" style="padding:10px 0">
+            <div class="hbar-head">
+              <strong style="font-size:15px">${g.nm} <span class="mono muted" style="font-size:12.5px;font-weight:400">(n=${g.n})</span></strong>
+              <span class="mono" style="font-size:15.5px;font-weight:600;color:${g.M<3.6?"var(--accent)":g.M>=TARGET?"var(--pine)":"var(--ink)"}">${fmt(g.M)}</span>
+            </div>
+            <div class="hbar-track">
+              <span class="hbar-fill ${g.M<3.6?"acc":g.M>=TARGET?"pine":"ink"} an-x" style="--i:${i};width:${(g.M/6)*100}%"></span>
+              <span class="hbar-cut" style="left:${(TARGET/6)*100}%"></span>
+            </div>
+          </div>
+        `).join("")}
+        <p class="t-sm muted" style="margin-top:10px">Unit beranggota <b>2–3 orang</b> dibaca sebagai kondisi individu, belum mewakili satu divisi penuh.</p>
+      </div>
+    </div>`;
+  } else if(st.s5Tab==="factors"){
+    body = `
+    <div class="g2eq swap-in">
+      <div class="cell">
+        <span class="tag pine" style="margin-bottom:12px">5 Modal Pendorong</span>
+        <ul class="big-list">
+          <li><span class="bno pine">D1</span><div><b>Pekerjaan menantang & bermakna</b> <span class="mono muted">(B11: 4,50)</span></div></li>
+          <li><span class="bno pine">D2</span><div><b>Kebanggaan atas pekerjaan</b> <span class="mono muted">(B10: 4,42)</span></div></li>
+          <li><span class="bno pine">D3</span><div><b>Kuat fokus & larut bekerja</b> <span class="mono muted">(Fokus: 4,33)</span></div></li>
+          <li><span class="bno pine">D4</span><div><b>Tekun menghadapi kesulitan</b> <span class="mono muted">(B6: 4,25)</span></div></li>
+          <li><span class="bno pine">D5</span><div><b>Semangat tinggi di tahun pertama</b> <span class="mono muted">(&lt;1 th: 4,88)</span></div></li>
+        </ul>
+      </div>
+      <div class="cell tint">
+        <span class="tag red" style="margin-bottom:12px">5 Penghambat Utama</span>
+        <ul class="big-list">
+          <li><span class="bno">H1</span><div><b>Energi & semangat pagi lemah</b> <span class="mono muted">(Vigor: 4,17)</span></div></li>
+          <li><span class="bno">H2</span><div><b>Rasa terinspirasi tidak merata</b> <span class="mono muted">(B9: 4,04)</span></div></li>
+          <li><span class="bno">H3</span><div><b>Pikiran kerja terbawa pulang</b> <span class="mono muted">(45,8% energi &lt; fokus)</span></div></li>
+          <li><span class="bno">H4</span><div><b>Skor turun setelah tahun pertama</b> <span class="mono muted">(1–2 th: 4,13)</span></div></li>
+          <li><span class="bno">H5</span><div><b>Kesenjangan tajam di unit kecil</b> <span class="mono muted">(R18: 2,29)</span></div></li>
+        </ul>
+      </div>
+    </div>`;
+  } else {
+    const r = RESP[st.s5Resp];
+    body = `
+    <div class="g2 swap-in">
+      <div class="cell">
+        <span class="klabel">PILIH RESPONDEN ANONIM (R01–R24)</span>
+        <div class="rpicker">
+          ${RESP.map((x,i)=>`<button class="${x.rel.toLowerCase().includes("rendah")?"lo":x.uwes==="Tinggi"?"hi":""}" data-a="s5Resp" data-i="${i}" aria-pressed="${st.s5Resp===i}">${x.id}<small>${fmt(x.m)}</small></button>`).join("")}
+        </div>
+      </div>
+      <div class="cell tint">
+        <span class="klabel">${r.grp} · ${r.ten}</span>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px">
+          <h3 class="kserif" style="font-size:38px">${r.id} — ${r.bag}</h3>
+          <span class="knum ${r.m<3.5?"acc":r.m>=TARGET?"pine":""}" style="font-size:38px">${fmt(r.m)}</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+          <span class="tag ${r.uwes==="Rendah"?"red":r.uwes==="Tinggi"?"pine":""}">UWES: ${r.uwes}</span>
+          <span class="tag">Internal: ${r.rel}</span>
+          ${r.uniform?`<span class="tag ochre">Seragam (${r.a[0]})</span>`:""}
+          ${r.Vm<r.Am?`<span class="tag red">Energi &lt; Fokus</span>`:""}
+        </div>
+        <div class="g3">
+          <div class="cell med"><span class="klabel">Energi</span><span class="knum" style="font-size:28px">${fmt(r.Vm)}</span></div>
+          <div class="cell med"><span class="klabel">Makna</span><span class="knum" style="font-size:28px">${fmt(r.Dm)}</span></div>
+          <div class="cell med"><span class="klabel">Fokus</span><span class="knum" style="font-size:28px">${fmt(r.Am)}</span></div>
+        </div>
+      </div>
+    </div>`;
+  }
+  return `
+  <div class="toolbar">
+    <div class="tabs">
+      <button data-a="s5Tab" data-v="seg" aria-pressed="${st.s5Tab==="seg"}">Masa Kerja & Bagian</button>
+      <button data-a="s5Tab" data-v="factors" aria-pressed="${st.s5Tab==="factors"}">Pendorong vs Penghambat</button>
+      <button data-a="s5Tab" data-v="resp" aria-pressed="${st.s5Tab==="resp"}">Cek Responden (R01–R24)</button>
+    </div>
+  </div>
+  ${body}`;
+};
+
+/* SLIDE 06 — AKAR MASALAH (CLEAN 2-TAB: FISHBONE OR 5 WHY) */
+B[6] = ()=>{
+  if(st.s6Mode==="fish"){
+    const bone = FISHBONE.find(b=>b.k===st.s6Bone);
+    return `
+    <div class="toolbar">
+      <div class="tabs">
+        <button data-a="s6Mode" data-v="fish" aria-pressed="true">1. Diagram Fishbone (6 Kategori)</button>
+        <button data-a="s6Mode" data-v="why" aria-pressed="false">2. Penelusuran 5 Why (M1–M5)</button>
+      </div>
+      <span class="tag ochre">Semua penyebab berstatus Hipotesis Awal → wajib diuji di P1</span>
+    </div>
+    <div class="g2 swap-in" style="grid-template-columns:1.45fr 1fr">
+      <div class="cell med">
+        <span class="klabel">KLIK SALAH SATU KATEGORI DI DIAGRAM</span>
+        <svg class="fish-svg" viewBox="0 0 960 280" role="img" aria-label="Diagram Sebab-Akibat Fishbone">
+          <line class="an-stroke" pathLength="100" x1="30" y1="140" x2="758" y2="140" stroke="#141413" stroke-width="2.4"/>
+          <polygon points="758,133 772,140 758,147" fill="#D9381E"/>
+          <rect x="774" y="90" width="176" height="100" fill="#141413"/>
+          <text x="862" y="118" text-anchor="middle" fill="#FF7B63" font-family="IBM Plex Mono" font-size="11" font-weight="600">MASALAH UTAMA</text>
+          <text x="862" y="142" text-anchor="middle" fill="#F7F5F0" font-family="IBM Plex Sans" font-size="13.5" font-weight="600">Skor 4,26 &lt; 4,67</text>
+          <text x="862" y="164" text-anchor="middle" fill="#C8C4BA" font-family="IBM Plex Mono" font-size="11">Vigor terlemah: 4,17</text>
+          ${FISHBONE.map((b,i)=>{
+            const top = b.pos==="top", yBox = top?12:232, yL = top?48:232, on = st.s6Bone===b.k;
+            return `
+            <g class="fish-node ${on?"on":""}" data-a="s6Bone" data-v="${b.k}">
+              <line class="bone an-stroke" pathLength="100" style="--i:${i}" x1="${b.x}" y1="${yL}" x2="${b.x+54}" y2="140"/>
+              <rect x="${b.x-88}" y="${yBox}" width="176" height="36"/>
+              <text x="${b.x}" y="${yBox+22}" text-anchor="middle">${b.lbl.toUpperCase()}</text>
+            </g>`;
+          }).join("")}
+        </svg>
+      </div>
+      <div class="cell tint swap-in">
+        <span class="tag red" style="margin-bottom:10px">Dugaan Penyebab</span>
+        <h3 class="kserif" style="font-size:34px;margin-bottom:14px">${bone.lbl}</h3>
+        <ul class="big-list">
+          ${bone.items.map((x,i)=>`<li><span class="bno">0${i+1}</span><div class="t-md">${x}</div></li>`).join("")}
+        </ul>
+      </div>
+    </div>`;
+  } else {
+    const p = PROBLEMS[st.s6Why];
+    return `
+    <div class="toolbar">
+      <div class="tabs">
+        <button data-a="s6Mode" data-v="fish" aria-pressed="false">1. Diagram Fishbone (6 Kategori)</button>
+        <button data-a="s6Mode" data-v="why" aria-pressed="true">2. Penelusuran 5 Why (M1–M5)</button>
+      </div>
+      <div class="tabs acc">
+        ${PROBLEMS.map((x,i)=>`<button data-a="s6Why" data-i="${i}" aria-pressed="${st.s6Why===i}">${x.code}</button>`).join("")}
+      </div>
+    </div>
+    <div class="g2eq swap-in">
+      <div class="cell">
+        <span class="tag ink" style="margin-bottom:10px">${p.code} · Rantai 5 Why</span>
+        <h3 class="kserif" style="font-size:30px;margin-bottom:12px">${p.short}</h3>
+        <ul class="big-list">
+          ${p.whys.map((w,i)=>`<li style="padding:9px 0"><span class="bno">W${i+1}</span><div class="t-sm">${w}</div></li>`).join("")}
+        </ul>
+      </div>
+      <div class="cell tint" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+        <div>
+          <span class="tag ochre" style="margin-bottom:10px">Dukungan Data: ${p.sup}</span>
+          <span class="klabel acc" style="margin-top:10px">Hipotesis Akar Masalah</span>
+          <p class="kserif" style="font-size:30px;line-height:1.18;margin-bottom:18px">${p.root}</p>
+          <span class="klabel pine">Cara Validasi di Program P1</span>
+          <p class="t-md">${p.val}</p>
+        </div>
+        <p class="t-sm muted rule-t"><b>Bukti kesenjangan:</b> ${p.ev}</p>
+      </div>
+    </div>`;
+  }
+};
+
+/* SLIDE 07 — PRIORITAS USG & 5 STRATEGI */
+B[7] = ()=>{
+  const sel = PROBLEMS[st.s7Usg];
+  return `
+  <div class="g2">
+    <div class="cell">
+      <span class="klabel">PERINGKAT PRIORITAS USG (SKOR MAKSIMUM 15 · BATAS UTAMA ≥ 12)</span>
+      <div style="margin-top:8px">
+        ${PROBLEMS.map((p,i)=>{
+          const tot = p.u+p.s+p.g;
+          return `
+          <button class="usg-row" data-a="s7Usg" data-i="${i}" aria-pressed="${st.s7Usg===i}">
+            <span class="mono" style="font-size:15px;font-weight:600;color:${tot>=12?"var(--accent)":"var(--ink)"}">${p.code}</span>
+            <div><strong style="font-size:15px;display:block">${p.short}</strong><span class="muted" style="font-size:12.5px">${p.prio}</span></div>
+            <div class="usg-track">
+              <div class="usg-seg an-x" style="--i:${i};width:${(p.u/15)*100}%;background:var(--ink)" ${tip("Urgency: "+p.u)}>U${p.u}</div>
+              <div class="usg-seg an-x" style="--i:${i+1};width:${(p.s/15)*100}%;background:var(--pine)" ${tip("Seriousness: "+p.s)}>S${p.s}</div>
+              <div class="usg-seg an-x" style="--i:${i+2};width:${(p.g/15)*100}%;background:var(--accent)" ${tip("Growth: "+p.g)}>G${p.g}</div>
+              <span class="usg-cut"></span>
+            </div>
+            <span class="knum" style="font-size:24px;text-align:right;color:${tot>=12?"var(--accent)":"var(--ink)"}">${tot}</span>
+          </button>`;
+        }).join("")}
+      </div>
+      <div class="box cell med swap-in" style="margin-top:16px;border-left:3.5px solid var(--accent)">
+        <span class="klabel">${sel.code} · ${sel.prio}</span>
+        <p class="t-sm"><b>Bukti:</b> ${sel.ev} — <b>Akar hipotesis:</b> ${sel.root}</p>
+      </div>
+    </div>
+
+    <div class="cell tint">
+      <span class="klabel">5 STRATEGI JAWABAN → 6 PROGRAM</span>
+      <ul class="big-list">
+        <li><span class="bno">ST1</span><div><b>Validasi dulu sebelum melangkah jauh</b> <span class="tag ink" style="margin-left:6px">P1</span><div class="t-sm muted">Uji semua hipotesis lewat wawancara & FGD.</div></div></li>
+        <li><span class="bno">ST2</span><div><b>Atur beban kerja & pulihkan energi</b> <span class="tag ink" style="margin-left:6px">P2</span><div class="t-sm muted">Jawab M1 & M5 lewat norma batas kerja.</div></div></li>
+        <li><span class="bno">ST3</span><div><b>Dampingin pekerja Tahun Kedua</b> <span class="tag ink" style="margin-left:6px">P3</span><div class="t-sm muted">Jawab M3 lewat check-in karier, buddy & pelatihan.</div></div></li>
+        <li><span class="bno">ST4</span><div><b>Perkuat makna PSN & apresiasi</b> <span class="tag ink" style="margin-left:6px">P4</span><div class="t-sm muted">Jawab M2 lewat sesi tujuan & umpan balik triwulan.</div></div></li>
+        <li><span class="bno">ST5</span><div><b>Dampingi & pantau per tingkat unit</b> <span class="tag ink" style="margin-left:6px">P5·P6</span><div class="t-sm muted">Jawab M4 secara tertutup + survei berkala.</div></div></li>
+      </ul>
+    </div>
+  </div>`;
+};
+
+/* SLIDE 08 — 6 PROGRAM (P1–P6) */
+B[8] = ()=>{
+  const p = PROGRAMS.find(x=>x.id===st.s8Prog);
+  return `
+  <div class="prog-tabs">
+    ${PROGRAMS.map(x=>`
+      <button data-a="s8Prog" data-v="${x.id}" aria-pressed="${st.s8Prog===x.id}">
+        <span class="klabel" style="margin:0">${x.id} · ${x.st}</span>
+        <strong>${x.short}</strong>
+      </button>
+    `).join("")}
+  </div>
+  <div class="g2 swap-in">
+    <div class="cell">
+      <span class="tag ink" style="margin-bottom:10px">${p.id} · ${p.st}</span>
+      <h3 class="kserif" style="font-size:38px;margin-bottom:10px">${p.name}</h3>
+      <p class="t-md muted" style="margin-bottom:18px">${p.goal}</p>
+      <span class="klabel">3 Langkah Utama</span>
+      <ul class="big-list">
+        ${p.steps.map((s,i)=>`<li><span class="bno">0${i+1}</span><div class="t-md">${s}</div></li>`).join("")}
+      </ul>
+    </div>
+    <div class="cell tint" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+      <div>
+        <span class="klabel">Sasaran Peserta & Waktu</span>
+        <p class="t-md" style="margin-bottom:18px"><b>${p.who}</b></p>
+        <span class="klabel pine">Hasil Nyata (Output)</span>
+        <p class="t-md" style="margin-bottom:18px">${p.out}</p>
+        <span class="klabel">Prinsip Pelaksanaan</span>
+        <p class="t-sm muted">Memakai ritme rapat rutin yang sudah ada agar tidak menambah kesibukan administratif pekerja.</p>
+      </div>
+      <div class="rule-t">
+        <button class="btn outline sm" data-a="openActs">Lihat Matriks 21 Kegiatan Lengkap →</button>
+      </div>
+    </div>
+  </div>`;
+};
+
+/* SLIDE 09 — PETA JALAN 12 BULAN (SIMPLE 7-ROW GANTT + TOGGLE 21 ROWS) */
+B[9] = ()=>{
+  const months = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  const inP = m => st.s9Phase==="ALL"||(st.s9Phase==="F1"&&m<=2)||(st.s9Phase==="F2"&&m>=3&&m<=6)||(st.s9Phase==="F3"&&m>=7);
+  const rows = st.s9Mode==="prog"
+    ? [...PROGRAMS.map(p=>({c:p.id, nm:p.name, ms:p.ms, cls:p.color})), {c:"PM", nm:"Koordinasi Bulanan & Rapat Pengarah", ms:[1,2,3,4,5,6,7,8,9,10,11,12], cls:"pm"}]
+    : ACTIVITIES.map(a=>({c:a.c, nm:a.nm, ms:a.ms, cls:a.p.toLowerCase()}));
+
+  return `
+  <div class="toolbar">
+    <div class="tabs">
+      <button data-a="s9Phase" data-v="ALL" aria-pressed="${st.s9Phase==="ALL"}">12 Bulan</button>
+      <button data-a="s9Phase" data-v="F1" aria-pressed="${st.s9Phase==="F1"}">Fase 1: Validasi</button>
+      <button data-a="s9Phase" data-v="F2" aria-pressed="${st.s9Phase==="F2"}">Fase 2: Pilot</button>
+      <button data-a="s9Phase" data-v="F3" aria-pressed="${st.s9Phase==="F3"}">Fase 3: Perluasan</button>
+    </div>
+    <button class="btn outline sm" data-a="s9Mode">${st.s9Mode==="prog"?"Tampilkan 21 Kegiatan Rinci":"Kembali Ringkas (7 Baris)"}</button>
+  </div>
+  <div class="gantt-wrap swap-in">
+    <div class="gantt ${st.s9Mode==="all"?"dense":""}">
+      <div class="gh">Kode</div>
+      <div class="gh" style="text-align:left">Program / Kegiatan (2027)</div>
+      ${months.map((m,i)=>{const mo=i+1; return `<div class="gh ${mo===6?"gate":(mo===2||mo===3||mo===12)?"cal":""}">${mo}<br>${m}</div>`;}).join("")}
+      ${rows.map((r,idx)=>`
+        <div class="gr-code">${r.c}</div>
+        <div class="gr-name"><b>${r.nm}</b></div>
+        ${months.map((m,i)=>{const mo=i+1, on=r.ms.includes(mo); return `<div class="gc ${mo===6?"gate":""} ${!inP(mo)?"dim":""}">${on?`<span class="gbar ${r.cls} an-x" style="--i:${idx%7}" ${tip(`${r.c} · ${r.nm} · ${m} 2027`)}></span>`:""}</div>`;}).join("")}
+      `).join("")}
+    </div>
+  </div>
+  <div class="g3" style="margin-top:16px">
+    <div class="cell med"><span class="klabel">Fase 1 · Bln 1–2</span><strong style="font-size:16px;display:block;margin-bottom:4px">Validasi & Persiapan</strong><p class="t-sm muted">Uji akar masalah (P1), izin UWES, & adaptasi durasi singkat saat Ramadan (Feb–Mar).</p></div>
+    <div class="cell med" style="background:var(--accent-soft);border-top:3px solid var(--accent)"><span class="klabel acc">★ Gerbang Keputusan · Bln 6</span><strong style="font-size:16px;display:block;margin-bottom:4px">Evaluasi Pilot & Cair Tahap 2</strong><p class="t-sm">UWES-17 I + hasil pilot 3 unit menentukan apakah program <b>diperluas, diubah, atau ditahan</b>.</p></div>
+    <div class="cell med"><span class="klabel pine">Fase 3 · Bln 7–12</span><strong style="font-size:16px;display:block;margin-bottom:4px">Perluasan & Evaluasi Akhir</strong><p class="t-sm muted">Norma kerja merata di semua unit; UWES-17 II dimajukan ke pekan 1–2 Des (hindari tutup tahun).</p></div>
+  </div>`;
+};
+
+/* SLIDE 10 — ANGGARAN & BEBAN WAKTU */
+B[10] = ()=>{
+  const isMin = st.s10Mode==="min";
+  const list = isMin ? BUDGET_PROG.filter(b=>b.min) : BUDGET_PROG;
+  const sub = sum(list.map(b=>b.t1+b.t2));
+  const t1 = Math.round(sum(list.map(b=>b.t1))*1.1);
+  const t2 = Math.round(sum(list.map(b=>b.t2))*1.1);
+  const tot = Math.round(sub*1.1);
+  const maxB = 24500000;
+
+  return `
+  <div class="toolbar">
+    <div class="tabs acc">
+      <button data-a="s10Mode" data-v="full" aria-pressed="${!isMin}">Skenario Penuh (Rp 106,6 Jt)</button>
+      <button data-a="s10Mode" data-v="min" aria-pressed="${isMin}">Paket Hemat P1+P2+P6 (Rp 24,1 Jt)</button>
+    </div>
+    <button class="btn outline sm" data-a="openBudget">Rincian 31 Pos Biaya →</button>
+  </div>
+  <div class="g2 swap-in">
+    <div class="cell">
+      <span class="klabel">TOTAL ESTIMASI (+10% DANA CADANGAN)</span>
+      <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:4px 0 18px">
+        <span class="knum acc" style="font-size:clamp(36px,4vw,52px)">${rp(tot)}</span>
+        <span class="t-sm muted">Tahap 1: <b>${rp(t1)}</b> · Tahap 2 (bersyarat): <b>${rp(t2)}</b></span>
+      </div>
+      ${list.map((b,i)=>`
+        <div class="hbar-big" style="padding:8px 0">
+          <div class="hbar-head">
+            <span style="font-size:15px"><b class="mono acc">${b.p}</b> · ${b.nm}</span>
+            <span class="mono" style="font-weight:600;white-space:nowrap">${fmt((b.t1+b.t2)/1e6,2)} jt</span>
+          </div>
+          <div class="hbar-track" style="display:flex">
+            <span class="an-x" style="--i:${i};width:${(b.t1/maxB)*100}%;background:var(--ink)"></span>
+            <span class="an-x" style="--i:${i+1};width:${(b.t2/maxB)*100}%;background:var(--accent)"></span>
+          </div>
+        </div>
+      `).join("")}
+      <div class="tap-lgd">
+        <span><b style="background:var(--ink)"></b>Tahap 1 (Bln 1–6)</span>
+        <span><b style="background:var(--accent)"></b>Tahap 2 (Cair jika lolos Bln 6)</span>
+      </div>
+    </div>
+
+    <div class="cell tint" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px">
+      <div>
+        <span class="klabel pine">KEBUTUHAN WAKTU KERJA (RINGAN, TIDAK MEMBEBANI)</span>
+        <div class="g2eq" style="margin-top:10px">
+          <div class="cell med">
+            <span class="knum pine" style="font-size:46px;display:block">3,8–4,8</span>
+            <strong style="font-size:15px;display:block;margin-top:4px">jam / tahun per pekerja</strong>
+            <span class="t-sm muted">Survei, sesi PSN, umpan balik, & check-in.</span>
+          </div>
+          <div class="cell med">
+            <span class="knum" style="font-size:46px;display:block">21</span>
+            <strong style="font-size:15px;display:block;margin-top:4px">jam / tahun per atasan</strong>
+            <span class="t-sm muted">Pembekalan + check-in untuk tim 8 orang.</span>
+          </div>
+        </div>
+      </div>
+      <div class="box cell med">
+        <span class="klabel">Fokus Alokasi & Asumsi</span>
+        <p class="t-sm"><b>56% dana</b> untuk narasumber pelatihan & fasilitator netral (sisanya konsumsi, apresiasi, & materi). Estimasi kasar <b>~Rp 178 rb/pekerja</b> memakai asumsi skala perusahaan <b>±600 pekerja</b> (bukan 24 responden) dan perlu dikonfirmasi ke tarif resmi perusahaan.</p>
+      </div>
+    </div>
+  </div>`;
+};
+
+/* SLIDE 11 — 3 RISIKO UTAMA & TATA KELOLA */
+B[11] = ()=>{
+  let body = "";
+  if(st.s11Tab==="top3"){
+    body = `
+    <div class="g3 swap-in">
+      ${RISKS.slice(0,3).map(r=>`
+        <div class="cell" style="border-top:3.5px solid var(--accent)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span class="tag red">${r.c} · Risiko Tinggi</span>
+            <span class="knum acc" style="font-size:26px">${r.k*r.d}<span class="muted" style="font-size:13px">/25</span></span>
+          </div>
+          <h3 class="kserif" style="font-size:28px;line-height:1.12;margin-bottom:14px">${r.nm}</h3>
+          <span class="klabel pine">Langkah Mitigasi Utama</span>
+          <p class="t-sm" style="margin-bottom:14px">${r.mit}</p>
+          <span class="mono muted" style="font-size:12px">Pemilik: ${r.own}</span>
+        </div>
+      `).join("")}
+    </div>`;
+  } else if(st.s11Tab==="allrisk"){
+    body = `
+    <div class="box cell med swap-in">
+      <div class="tbl-wrap">
+        <table class="etbl">
+          <thead><tr><th>Kode</th><th>Risiko</th><th>Skor</th><th>Mitigasi Inti</th></tr></thead>
+          <tbody>
+            ${RISKS.map(r=>`
+              <tr>
+                <td class="mono ${r.lvl==="Tinggi"?"acc":""}"><b>${r.c}</b></td>
+                <td><b>${r.nm}</b></td>
+                <td class="mono"><span class="tag ${r.lvl==="Tinggi"?"red":"ochre"}">${r.k*r.d}</span></td>
+                <td class="t-sm">${r.mit}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  } else {
+    const rows = st.s11Raci==="ALL" ? RACI_DATA : RACI_DATA.filter(r=>r[1]===st.s11Raci);
+    const b = v => v ? `<span class="raci-badge ${v.replace("/","")}">${v}</span>` : `<span class="muted">·</span>`;
+    body = `
+    <div class="g2 swap-in" style="grid-template-columns:1fr 1.35fr">
+      <div class="cell med">
+        <span class="klabel">7 PIHAK & PAGAR PRIVASI</span>
+        <ul class="big-list">
+          ${ROLES.map(r=>`<li style="padding:8px 0;grid-template-columns:115px 1fr"><b style="font-size:13.5px">${r.k}</b><div class="t-sm">${r.task} <span class="acc">(${r.lim})</span></div></li>`).join("")}
+        </ul>
+      </div>
+      <div class="cell med tint">
+        <div class="toolbar" style="margin-bottom:10px">
+          <div class="tabs">
+            ${["ALL","P1","P2","P3","P4","P5","P6","PM"].map(k=>`<button style="padding:5px 9px;font-size:11px" data-a="s11Raci" data-v="${k}" aria-pressed="${st.s11Raci===k}">${k==="ALL"?"Semua":k}</button>`).join("")}
+          </div>
+          <span class="mono muted" style="font-size:11px">A=Akhir · R=Pelaksana · C=Masukan · I=Info</span>
+        </div>
+        <div class="tbl-wrap" style="max-height:360px;overflow:auto">
+          <table class="etbl" style="font-size:12.5px">
+            <thead><tr><th>Kode</th><th>Kegiatan</th><th>Mjm</th><th>SDM</th><th>K.B</th><th>Ats</th><th>Tim</th><th>Fas</th><th>Pkr</th></tr></thead>
+            <tbody>
+              ${rows.map(r=>`<tr><td class="mono acc"><b>${r[0]}</b></td><td>${r[2]}</td>${r.slice(3).map(v=>`<td style="text-align:center">${b(v)}</td>`).join("")}</tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>`;
+  }
+  return `
+  <div class="toolbar">
+    <div class="tabs">
+      <button data-a="s11Tab" data-v="top3" aria-pressed="${st.s11Tab==="top3"}">3 Risiko Utama (Sorotan)</button>
+      <button data-a="s11Tab" data-v="allrisk" aria-pressed="${st.s11Tab==="allrisk"}">Semua 12 Risiko</button>
+      <button data-a="s11Tab" data-v="raci" aria-pressed="${st.s11Tab==="raci"}">Peran 7 Pihak & RACI</button>
+    </div>
+  </div>
+  ${body}`;
+};
+
+/* SLIDE 12 — TARGET KEBERHASILAN & MONEV */
+B[12] = ()=>{
+  let body = "";
+  if(st.s12Tab==="main"){
+    const heroT = TARGETS.filter(t=>t.hero);
+    body = `
+    <div class="swap-in">
+      <div class="g4" style="margin-bottom:18px">
+        ${heroT.map(t=>`
+          <div class="cell med">
+            <span class="klabel acc">${t.c} · Target Bln 12</span>
+            <strong style="font-size:15.5px;display:block;min-height:44px">${t.nm}</strong>
+            <div style="margin-top:12px">
+              <span class="mono muted" style="font-size:15px">${t.b} →</span>
+              <span class="knum acc" style="font-size:36px;display:block;margin-top:2px">${t.m12}</span>
+            </div>
+            <span class="mono muted" style="font-size:12px">Antara Bln 6: ${t.m6}</span>
+          </div>
+        `).join("")}
+      </div>
+      <div class="g2eq">
+        <div class="cell med">
+          <span class="klabel">ALUR EVALUASI 4 SIKLUS (PRE–POST + WAWANCARA)</span>
+          <p class="t-md" style="margin-top:6px"><b>Bln 3 & 9:</b> Survei singkat 9 butir (UWES-9, ±10 mnt) cek denyut.<br><b>Bln 6 & 12:</b> Survei lengkap UWES-17 + pertanyaan beban kerja & wawancara verifikasi (respons target <b>≥ 80%</b>).</p>
+        </div>
+        <div class="cell med tint">
+          <span class="klabel ochre">KEHATI-HATIAN STATISTIK (N = 24)</span>
+          <p class="t-md" style="margin-top:6px">Karena sampel awal 24 orang (galat baku ~0,16), hasil <b>Bulan ke-6</b> dibaca sebagai <b>penunjuk arah</b>; pembuktian keberhasilan dinilai penuh di <b>Bulan ke-12</b> bersama hasil wawancara.</p>
+        </div>
+      </div>
+    </div>`;
+  } else if(st.s12Tab==="all9"){
+    body = `
+    <div class="box cell med swap-in">
+      <table class="etbl">
+        <thead><tr><th>Kode</th><th>Indikator Kinerja</th><th>Awal (Des 2026)</th><th>Target Bln 6</th><th>Target Bln 12</th></tr></thead>
+        <tbody>
+          ${TARGETS.map(t=>`<tr><td class="mono acc"><b>${t.c}</b></td><td><b>${t.nm}</b></td><td class="mono">${t.b}</td><td class="mono">${t.m6}</td><td class="mono acc"><b>${t.m12}</b></td></tr>`).join("")}
+        </tbody>
+      </table>
+    </div>`;
+  } else {
+    const sts = [
+      {nm:"Tercapai (≥ 100%)", tag:"pine", m6:"Perluas norma kerja ke semua bagian, lanjutkan pelatihan & apresiasi, cairkan Tahap 2.", m12:"Jadikan seluruh program & survei berkala sebagai agenda rutin tahunan SDM."},
+      {nm:"Sebagian (70%–99%)", tag:"ochre", m6:"Wawancara singkat unit tertinggal, rapikan jadwal, perkuat coaching atasan sebelum perluasan.", m12:"Pertahankan yang berhasil; fokuskan perbaikan tahun depan pada komponen yang tertinggal."},
+      {nm:"Belum (< 70%)", tag:"red", m6:"Tahan perluasan; cek ulang validasi P1 & sederhanakan kegiatan agar tidak membebani pekerja.", m12:"Susun ulang strategi keterlekatan bersama manajemen berbasis analisis beban kerja aktual."}
+    ];
+    body = `
+    <div class="g3 swap-in">
+      ${sts.map(s=>`
+        <div class="cell med">
+          <span class="tag ${s.tag}" style="margin-bottom:12px">${s.nm}</span>
+          <span class="klabel">Tindak Lanjut Bulan ke-6</span>
+          <p class="t-sm" style="margin-bottom:14px">${s.m6}</p>
+          <span class="klabel">Tindak Lanjut Bulan ke-12</span>
+          <p class="t-sm muted">${s.m12}</p>
+        </div>
+      `).join("")}
+    </div>`;
+  }
+  return `
+  <div class="toolbar">
+    <div class="tabs">
+      <button data-a="s12Tab" data-v="main" aria-pressed="${st.s12Tab==="main"}">4 Target Utama & Alur</button>
+      <button data-a="s12Tab" data-v="all9" aria-pressed="${st.s12Tab==="all9"}">Semua 9 Target (S1–S9)</button>
+      <button data-a="s12Tab" data-v="status" aria-pressed="${st.s12Tab==="status"}">3 Status & Tindak Lanjut</button>
+    </div>
+  </div>
+  ${body}`;
+};
+
+/* SLIDE 13 — KESIMPULAN & 6 REKOMENDASI */
+B[13] = ()=>{
+  return `
+  <div class="g2eq">
+    <div class="cell" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px">
+      <div>
+        <span class="klabel">3 KESIMPULAN INTI</span>
+        <ul class="big-list">
+          <li><span class="bno">01</span><div><b>Fondasi fokus kuat, energi tertinggal</b><div class="t-sm muted">Skor total <b>4,26/6</b> (menengah); Fokus (4,33) & Makna (4,28) baik, namun Energi/Vigor (4,17) & Inspirasi B9 (4,04) paling lemah.</div></div></li>
+          <li><span class="bno">02</span><div><b>Penurunan terjadi di tahun ke-1–2</b><div class="t-sm muted">Kelompok 1–2 th (4,13) jauh di bawah &lt; 1 th (4,88) dan menampung seluruh 5 responden berkategori rendah.</div></div></li>
+          <li><span class="bno">03</span><div><b>Solusi bertahap, ringan, & terukur</b><div class="t-sm muted">6 program / 12 bulan (Rp 106,6 jt dalam 2 tahap, hanya ~4–5 jam/th/pekerja) menuju patokan tinggi <b>4,67</b>.</div></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="box cell med tint" style="margin-bottom:14px">
+          <span class="klabel acc">Keterbatasan Kajian</span>
+          <p class="t-sm muted">Sampel baru <b>24 pekerja</b> (58,3% SDM & HI); penyebab masalah masih <b>hipotesis awal</b>; anggaran & jadwal bersifat usulan untuk disepakati bersama perusahaan.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" data-a="openApp">Buka Lampiran Q&A</button>
+          <button class="btn outline" data-a="go" data-i="0">↑ Kembali ke Sampul</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cell tint">
+      <span class="klabel pine">6 REKOMENDASI BERTAHAP KE MANAJEMEN</span>
+      <ul class="big-list">
+        <li><span class="bno pine">01</span><div><b>Mulai dari validasi akar masalah (P1)</b><div class="t-sm muted">Wawancara & FGD di 2 bulan pertama sebelum perluasan.</div></div></li>
+        <li><span class="bno pine">02</span><div><b>Petakan beban & sepakati norma kerja (P2)</b><div class="t-sm muted">Pilot 3 bagian; jaga batas jam kerja & cuti terjadwal.</div></div></li>
+        <li><span class="bno pine">03</span><div><b>Jalankan Program "Tahun Kedua" (P3)</b><div class="t-sm muted">Check-in karier, rencana pengembangan, buddy & pelatihan.</div></div></li>
+        <li><span class="bno pine">04</span><div><b>Hubungkan tugas ke mandat PSN & apresiasi (P4)</b><div class="t-sm muted">Sesi makna di rapat rutin + umpan balik triwulan.</div></div></li>
+        <li><span class="bno pine">05</span><div><b>Dampingi unit tertinggal secara rahasia (P5)</b><div class="t-sm muted">Fasilitator netral, coaching atasan, patuh UU PDP.</div></div></li>
+        <li><span class="bno pine">06</span><div><b>Jadikan survei agenda rutin & perluas sampel (P6)</b><div class="t-sm muted">Jangkau unit non-SDM + padukan data lembur/cuti/turnover.</div></div></li>
+      </ul>
+    </div>
+  </div>`;
+};
+
+/* =========================================================================
+   MODALS: LAMPIRAN Q&A + DETAIL POPUPS
+   ========================================================================= */
+function renderApp(){
+  let tabBody = "";
+  if(st.appTab==="raw"){
+    tabBody = `
+    <p class="t-sm muted" style="margin-bottom:10px">Tabulasi lengkap <b>24 responden × 17 butir UWES-17</b> (408 jawaban valid, skala 1–6).</p>
+    <div class="tbl-wrap"><table class="raw-tbl">
+      <thead><tr><th>Kode</th><th>Bagian</th>${ITEMS.map(it=>`<th ${tip(it.s)}>${it.c}</th>`).join("")}<th>Jml</th><th>Rata²</th><th>UWES</th></tr></thead>
+      <tbody>
+        ${RESP.map(r=>`<tr><td><b>${r.id}</b></td><td>${r.sh}</td>${r.a.map(v=>`<td class="sc${v}">${v}</td>`).join("")}<td><b>${r.tot}</b></td><td><b>${fmt(r.m)}</b></td><td>${r.uwes}</td></tr>`).join("")}
+        <tr style="background:var(--bg-alt);font-weight:600"><td colspan="2">Rata-rata Butir</td>${ITEM_STATS.map(it=>`<td>${fmt(it.m)}</td>`).join("")}<td>1737</td><td>${fmt(ITEM_MEAN_ALL)}</td><td>Menengah</td></tr>
+      </tbody>
+    </table></div>`;
+  } else if(st.appTab==="budget"){
+    const rows = st.appStage==="ALL" ? BUDGET_ITEMS : BUDGET_ITEMS.filter(x=>String(x[6])===st.appStage);
+    const sub = sum(rows.map(x=>x[5]));
+    tabBody = `
+    <div class="toolbar">
+      <div class="tabs">
+        <button data-a="appStage" data-v="ALL" aria-pressed="${st.appStage==="ALL"}">Semua 31 Pos</button>
+        <button data-a="appStage" data-v="1" aria-pressed="${st.appStage==="1"}">Tahap 1</button>
+        <button data-a="appStage" data-v="2" aria-pressed="${st.appStage==="2"}">Tahap 2</button>
+      </div>
+      <div class="mono t-sm">Subtotal: <b>${rp(sub)}</b> · +10% Cadangan: <b class="acc">${rp(Math.round(sub*1.1))}</b></div>
+    </div>
+    <div class="tbl-wrap"><table class="etbl">
+      <thead><tr><th>Kode</th><th>Prog</th><th>Komponen Biaya</th><th>Volume</th><th style="text-align:right">Jumlah</th><th>Tahap</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr><td class="mono acc"><b>${r[0]}</b></td><td class="mono">${r[1]}</td><td>${r[2]}</td><td class="muted">${r[3]}</td><td class="mono" style="text-align:right"><b>${rp(r[5])}</b></td><td class="mono" style="text-align:center">T${r[6]}</td></tr>`).join("")}</tbody>
+    </table></div>`;
+  } else if(st.appTab==="acts"){
+    tabBody = `
+    <p class="t-sm muted" style="margin-bottom:10px">Seluruh <b>18 kegiatan operasional (A1.1–A6.3)</b> + <b>3 kegiatan manajemen program (AM.1–AM.3)</b>.</p>
+    <div class="tbl-wrap"><table class="etbl">
+      <thead><tr><th>Kode</th><th>Prog</th><th>Kegiatan</th><th>Pelaksana</th><th>Bulan</th></tr></thead>
+      <tbody>${ACTIVITIES.map(a=>`<tr><td class="mono acc"><b>${a.c}</b></td><td class="mono">${a.p}</td><td><b>${a.nm}</b></td><td>${a.own}</td><td class="mono">${a.ms.length>3?a.ms[0]+"–"+a.ms[a.ms.length-1]:a.ms.join(", ")}</td></tr>`).join("")}</tbody>
+    </table></div>`;
+  } else {
+    tabBody = `
+    <div class="tbl-wrap"><table class="etbl">
+      <thead><tr><th style="width:240px">Istilah</th><th>Penjelasan Sederhana</th></tr></thead>
+      <tbody>${GLOSSARY.map(([k,v])=>`<tr><td><b>${k}</b></td><td>${v}</td></tr>`).join("")}</tbody>
+    </table></div>`;
+  }
+  return `
+  <div class="dlg-h">
+    <h3>Lampiran Data & Referensi Q&A</h3>
+    <button class="dlg-x" data-a="closeDlg" aria-label="Tutup">×</button>
+  </div>
+  <div class="dlg-b">
+    <div class="tabs" style="margin-bottom:16px">
+      <button data-a="appTab" data-v="raw" aria-pressed="${st.appTab==="raw"}">Data Mentah 24×17</button>
+      <button data-a="appTab" data-v="budget" aria-pressed="${st.appTab==="budget"}">31 Pos Anggaran</button>
+      <button data-a="appTab" data-v="acts" aria-pressed="${st.appTab==="acts"}">21 Kegiatan</button>
+      <button data-a="appTab" data-v="gloss" aria-pressed="${st.appTab==="gloss"}">Glosarium</button>
+    </div>
+    <div class="swap-in">${tabBody}</div>
+  </div>`;
+}
+
+function openDimModal(i){
+  const d = DIM_STATS[i];
+  const its = d.idx.map(j=>ITEM_STATS[j]);
+  $("#dlgDetail").innerHTML = `
+  <div class="dlg-h">
+    <h3>${d.name} (${d.en}) — Rata-rata ${fmt(d.mPer)}</h3>
+    <button class="dlg-x" data-a="closeDlg" aria-label="Tutup">×</button>
+  </div>
+  <div class="dlg-b">
+    <p class="t-md muted" style="margin-bottom:14px">${d.desc} (Reliabilitas α = ${d.alpha})</p>
+    <table class="etbl">
+      <thead><tr><th>Kode</th><th>Pernyataan UWES-17</th><th style="text-align:right">Skor</th></tr></thead>
+      <tbody>${its.map(it=>`<tr><td class="mono acc"><b>${it.c}</b></td><td>${it.q}</td><td class="mono" style="text-align:right;font-weight:600;color:${it.m<=4.13?"var(--accent)":"var(--ink)"}">${fmt(it.m)}</td></tr>`).join("")}</tbody>
+    </table>
+  </div>`;
+  $("#dlgDetail").showModal();
+}
+
+/* =========================================================================
+   HEADS, BUILD & EVENTS
+   ========================================================================= */
+const HEADS = {
+  1:["Konteks <em>transformasi</em> & alur kajian",
+     "PT Sawit Nusantara baru bertransformasi di awal 2025, sehingga survei ini memotret kondisi awal pekerja dan merancang langkah 12 bulan.",
+     "Instrumen UWES-17 sangat konsisten (α = 0,948), namun karena belum ada wawancara internal, penyebab masalah perlu divalidasi lebih dulu."],
+  2:["Siapa <em>24 responden</em> & apa yang diukur?",
+     "Seluruh responden baru bekerja di bawah 2 tahun, diukur dengan 17 pernyataan UWES-17 pada 3 dimensi keterlekatan.",
+     "Fokus (4,33) dan Makna (4,28) lebih kuat dibanding Energi & Daya Tahan (4,17)."],
+  3:["Cukup baik, namun <em>energi kerja</em> paling tertinggal",
+     "Skor rata-rata 4,26 berada di level menengah — masih tertinggal 0,41 dari patokan kategori tinggi (4,67).",
+     "Proporsi jawaban rendah pada dimensi Energi (28,5%) lebih dari dua kali lipat dibanding Fokus (12,5%)."],
+  4:["Tantangan tinggi, tetapi <em>inspirasi</em> & daya tahan lemah",
+     "Pekerja menikmati tantangan dan konsentrasi kerja, namun rasa terinspirasi dan daya tahan fisik-mental masih tertahan.",
+     "B9 (inspirasi: 4,04) mencatat kesenjangan terbesar, sementara B17 bermata dua antara menikmati kerja dan beban pikiran terbawa pulang."],
+  5:["Penurunan terlihat setelah <em>tahun pertama</em>",
+     "Pekerja bermasa kerja 1–2 tahun tertinggal cukup jauh dibanding pekerja kurang dari 1 tahun, disertai variasi tajam di unit kecil.",
+     "Semua 5 responden berkategori rendah ada di kelompok 1–2 tahun. Unit berisi 2–3 orang harus dicek personal & rahasia."],
+  6:["Memetakan <em>hipotesis</em> akar masalah",
+     "Diagram Fishbone dan teknik 5 Why menelusuri dugaan penyebab di balik 5 permasalahan utama (M1–M5).",
+     "Dua tema besar muncul: belum adanya pemantauan beban/pemulihan energi, serta dukungan pasca-orientasi & makna kerja yang belum konsisten."],
+  7:["Menentukan <em>prioritas</em> dengan USG & 5 strategi",
+     "Sumber daya terbatas difokuskan lebih dulu ke masalah paling mendesak dan paling luas dampaknya.",
+     "Prioritas utama jatuh pada M1 (Energi, digabung M5) dan M3 (Tahun Kedua) — keduanya berskor 13/15."],
+  8:["Enam program <em>terarah</em> selama 12 bulan",
+     "Lima strategi diterjemahkan menjadi 6 program operasional (P1–P6) yang ringkas dan menyatu dengan ritme rapat rutin.",
+     "Setiap program dirancang tanpa menambah beban administratif baru bagi pekerja maupun atasan."],
+  9:["Peta jalan 12 bulan & <em>Gerbang Keputusan</em> Bulan&nbsp;ke&#8209;6",
+     "Pelaksanaan dibagi 3 fase dengan penyesuaian kalender Ramadan (Feb–Mar) dan penutupan tahun (Desember).",
+     "Bulan ke-6 adalah titik penentu: hasil pilot 3 bagian memutuskan apakah program diperluas dan anggaran Tahap 2 dicairkan."],
+  10:["Estimasi <em>Rp 106,6 juta</em> dalam 2 tahap & ringan waktu",
+      "Dana difokuskan untuk pelatihan & fasilitator netral, sementara beban waktu pekerja tetap sangat ringan.",
+      "Jika dana terbatas, tersedia Paket Hemat Minimum (P1 + P2 + P6) sebesar Rp 24,1 juta yang tetap menjawab prioritas utama."],
+  11:["Tiga <em>risiko utama</em> & pagar kerahasiaan",
+      "Program dirancang agar tidak menambah kelelahan dan wajib melindungi identitas pekerja di unit kecil (2–3 orang).",
+      "Laporan unit beranggota < 5 orang wajib digabung dan tidak boleh dipakai menilai kinerja individu (selaras UU PDP)."],
+  12:["Target keberhasilan & <em>evaluasi</em> berkala",
+      "Kemajuan dipantau lewat 4 siklus survei dan wawancara verifikasi untuk menggeser rata-rata dari 4,26 menuju 4,67.",
+      "Hasil Bulan ke-6 menjadi penunjuk arah; keberhasilan penuh disimpulkan pada Bulan ke-12 bersama temuan wawancara."],
+  13:["Kesimpulan & <em>6 langkah</em> untuk manajemen",
+      "Fondasi fokus dan kebanggaan sudah baik — kuncinya kini ada pada validasi awal, pemulihan energi, dan pendampingan Tahun Kedua.",
+      ""]
+};
+
+function buildAll(){
+  let html = renderCover();
+  for(let i=1;i<=13;i++){
+    const [t,l,g] = HEADS[i];
+    html += slideShell(i, i%2===1, t, l, B[i](), g);
+  }
+  html += `<footer class="foot"><span>Kelompok 4 · D-IV Relasi Industri, Politeknik Ketenagakerjaan (2026)</span><span>PT Sawit Nusantara (Persero) · UWES-17 · N = 24</span></footer>`;
+  $("#main").innerHTML = html;
+
+  $("#rail").innerHTML = SLIDES_META.map((m,i)=>`
+    <button data-a="go" data-i="${i}" aria-label="Slide ${m.n}: ${m.short}" aria-current="${i===0}">
+      <span class="rlbl">${m.n} · ${m.short}</span>
+      <span class="rnum">${m.n}</span>
+      <span class="tick"></span>
+    </button>
+  `).join("");
+}
+
+function upd(i){
+  const sec = $("#s"+i);
+  if(sec) sec.classList.add("in");
+  const el = $("#b"+i);
+  if(!el) return;
+  el.innerHTML = B[i]();
+  countUp(el);
+}
+
+function countUp(root){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  $$(".cu", root).forEach(el=>{
+    const target = parseFloat(el.dataset.v), dec = parseInt(el.dataset.d,10);
+    const t0 = performance.now();
+    const step = now=>{
+      const p = Math.min(1,(now-t0)/850);
+      el.textContent = fmt(target*(1-Math.pow(1-p,3)), dec);
+      if(p<1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+let cur = 0;
+function go(i){
+  i = Math.max(0, Math.min(13, i));
+  const sec = $("#s"+i);
+  if(sec && !sec.classList.contains("in")){ sec.classList.add("in"); countUp(sec); }
+  sec.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth", block:"start"});
+}
+
+function setActiveNav(i){
+  cur = i;
+  const m = SLIDES_META[i];
+  $("#mhIdx").textContent = `${m.n} / 13`;
+  $("#mhName").textContent = m.short;
+  $("#progBar").style.width = `${(i/13)*100}%`;
+  $$("#rail button").forEach((b,k)=>b.setAttribute("aria-current", k===i));
+}
+
+const actions = {
+  go: t => go(+t.dataset.i),
+  prev: () => go(cur-1),
+  next: () => go(cur+1),
+  s1Org: t => { st.s1Org = t.dataset.v; upd(1); },
+  s1Flow: t => { st.s1Flow = +t.dataset.i; upd(1); },
+  s2Mode: t => { st.s2Mode = t.dataset.v; upd(2); },
+  openDim: t => openDimModal(+t.dataset.i),
+  s3Cat: t => { st.s3Cat = t.dataset.v; upd(3); },
+  s4View: t => { st.s4View = t.dataset.v; upd(4); },
+  s4Sel: t => { st.s4Sel = +t.dataset.j; upd(4); },
+  s5Tab: t => { st.s5Tab = t.dataset.v; upd(5); },
+  s5Resp: t => { st.s5Resp = +t.dataset.i; upd(5); },
+  s6Mode: t => { st.s6Mode = t.dataset.v; upd(6); },
+  s6Bone: t => { st.s6Bone = t.dataset.v; upd(6); },
+  s6Why: t => { st.s6Why = +t.dataset.i; upd(6); },
+  s7Usg: t => { st.s7Usg = +t.dataset.i; upd(7); },
+  s8Prog: t => { st.s8Prog = t.dataset.v; upd(8); },
+  s9Phase: t => { st.s9Phase = t.dataset.v; upd(9); },
+  s9Mode: () => { st.s9Mode = st.s9Mode==="prog"?"all":"prog"; upd(9); },
+  s10Mode: t => { st.s10Mode = t.dataset.v; upd(10); },
+  s11Tab: t => { st.s11Tab = t.dataset.v; upd(11); },
+  s11Raci: t => { st.s11Raci = t.dataset.v; upd(11); },
+  s12Tab: t => { st.s12Tab = t.dataset.v; upd(12); },
+  openApp: () => { $("#dlgApp").innerHTML = renderApp(); $("#dlgApp").showModal(); },
+  openBudget: () => { st.appTab = "budget"; $("#dlgApp").innerHTML = renderApp(); $("#dlgApp").showModal(); },
+  openActs: () => { st.appTab = "acts"; $("#dlgApp").innerHTML = renderApp(); $("#dlgApp").showModal(); },
+  appTab: t => { st.appTab = t.dataset.v; $("#dlgApp").innerHTML = renderApp(); },
+  appStage: t => { st.appStage = t.dataset.v; $("#dlgApp").innerHTML = renderApp(); },
+  openHelp: () => { $("#dlgHelp").showModal(); },
+  closeDlg: t => { const d = t.closest("dialog"); if(d) d.close(); },
+  full: () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+};
+
+document.addEventListener("click", e=>{
+  const t = e.target.closest("[data-a]");
+  if(t && actions[t.dataset.a]){ actions[t.dataset.a](t); return; }
+  if(e.target.tagName==="DIALOG") e.target.close();
+});
+
+document.addEventListener("keydown", e=>{
+  if(document.querySelector("dialog[open]") || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if(["ArrowRight","ArrowDown","PageDown"].includes(e.key)){ e.preventDefault(); go(cur+1); }
+  else if(["ArrowLeft","ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); go(cur-1); }
+  else if(e.key==="Home"){ e.preventDefault(); go(0); }
+  else if(e.key==="End"){ e.preventDefault(); go(13); }
+  else if(e.key==="f"||e.key==="F"){ actions.full(); }
+  else if(e.key==="d"||e.key==="D"){ actions.openApp(); }
+  else if(e.key==="?"||e.key==="h"||e.key==="H"){ actions.openHelp(); }
+});
+
+const tipEl = $("#tip");
+document.addEventListener("mouseover", e=>{
+  const t = e.target.closest("[data-tip]");
+  if(t){ tipEl.textContent = t.dataset.tip; tipEl.style.opacity = "1"; }
+  else { tipEl.style.opacity = "0"; }
+});
+document.addEventListener("mousemove", e=>{
+  if(tipEl.style.opacity==="1"){
+    tipEl.style.left = Math.min(e.clientX + 14, window.innerWidth - 330) + "px";
+    tipEl.style.top = Math.min(e.clientY + 14, window.innerHeight - 60) + "px";
+  }
+});
+
+buildAll();
+countUp($("#s0"));
+setActiveNav(0);
+
+const obsIn = new IntersectionObserver(es=>{
+  es.forEach(en=>{
+    if(en.isIntersecting && !en.target.classList.contains("in")){
+      en.target.classList.add("in");
+      countUp(en.target);
+    }
+  });
+},{threshold:0.01, rootMargin:"120px 0px 120px 0px"});
+
+const obsCur = new IntersectionObserver(es=>{
+  es.forEach(en=>{ if(en.isIntersecting) setActiveNav(+en.target.dataset.i); });
+},{rootMargin:"-42% 0px -42% 0px"});
+
+$$(".slide").forEach(s=>{ obsIn.observe(s); obsCur.observe(s); });
+</script>
+</body>
+</html>
